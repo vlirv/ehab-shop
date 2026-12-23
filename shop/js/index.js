@@ -144,13 +144,15 @@ function card(p) {
   return tile;
 }
 loadPage(async () => {
-  const products = await catalogue();
+  const [products, groups] = await Promise.all([
+    catalogue(),
+    api("/categories").catch(() => {
+      notify("Some categories may be missing. Reload to try again.");
+      return [];
+    }),
+  ]);
   if (params.has("search") || savedOnly) one("#catalog").scrollIntoView();
-  if (!products.length) {
-    hero.hidden = true;
-    grid.textContent = "No products found.";
-    return;
-  }
+  hero.hidden = !products.length;
   // Prefer showcase models when available, retaining the API order for newest.
   const models = [
     /WH-1000XM5/i,
@@ -163,9 +165,12 @@ loadPage(async () => {
     .map((re) => products.find((p) => re.test(p.name)))
     .filter(Boolean);
   const featured = [...new Set([...picks, ...products])];
-  featureSlider(featured);
+  if (featured.length) featureSlider(featured);
   const categories = [
-    ...new Set(products.map((p) => p.category?.name).filter(Boolean)),
+    ...new Set([
+      ...groups.map((group) => group.name),
+      ...products.map((p) => p.category?.name).filter(Boolean),
+    ]),
   ];
   const strip = one("#choices");
   for (const name of ["", ...categories]) {
