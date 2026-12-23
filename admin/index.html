@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard · Ehab Shop</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="../shared/js/config.js"></script>
+    <script defer src="../shared/js/api.js"></script>
+    <script defer src="../shared/js/ui.js"></script>
+    <script defer src="../shared/js/motion.js"></script>
+    <script defer src="js/management.js"></script>
+    <script defer src="js/index.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../shop/index.html"
+        ><b class="logo"><i></i>Ehab Shop</b></a
+      ><button
+        class="icon theme"
+        type="button"
+        aria-label="Switch theme"
+        data-icon="theme"
+      ></button>
+      <nav>
+        <a href="index.html" aria-current="page">Dashboard</a
+        ><a href="products.html">Products</a
+        ><a href="categories.html">Categories</a
+        ><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
+      </nav>
+      <button id="logout">Sign out</button>
+    </header>
+    <div class="wrap">
+      <small>GROUP 04 / ADMIN</small>
+      <h1>Dashboard</h1>
+      <div id="message" role="status"></div>
+      <main><div id="stats"></div></main>
+    </div>
+  </body>
+</html>

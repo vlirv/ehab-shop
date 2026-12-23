@@ -9,11 +9,19 @@ if (requireAdmin() !== false) {
       rows.replaceChildren();
       for (const user of customers) {
         if (user.name.toLowerCase().includes(query)) {
-          addRow(rows, [user.name, user.email, user.orders_count, formatDate(user.created_at)]);
+          addRow(rows, [
+            user.name,
+            user.email,
+            user.orders_count,
+            formatDate(user.created_at),
+          ]);
         }
       }
-      findEl("#empty").textContent = rows.rows.length ? "" :
-        query ? "No matching customers." : "No customers yet.";
+      findEl("#empty").textContent = rows.rows.length
+        ? ""
+        : query
+          ? "No matching customers."
+          : "No customers yet.";
     }
     search.oninput = render;
     render();

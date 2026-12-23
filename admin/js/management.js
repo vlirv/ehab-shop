@@ -1,5 +1,5 @@
 // Shared presentation helpers for A3 and A4
-const findEl = selector => document.querySelector(selector);
+const findEl = (selector) => document.querySelector(selector);
 function element(tag, text, style) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -34,18 +34,18 @@ async function runTask(task) {
     const result = await task();
     message(result || "");
   } catch (error) {
-    const field = Object.keys(error.errors || {})[0];
-    const hint = field && document.getElementById(field + "-error");
-    if (hint) hint.textContent = [error.errors[field]].flat().join(" ");
+    fieldErrors(error);
     message(error.message, true);
   } finally {
     panel.inert = false;
-    if (focus?.isConnected) focus.focus({preventScroll:true});
+    if (focus?.isConnected) focus.focus({ preventScroll: true });
   }
 }
 const logoutButton = findEl("#logout");
-if (logoutButton) logoutButton.onclick = () => runTask(async () => {
-  await api("/auth/logout", {method:"POST"});
-  auth.clear();
-  location.replace("login.html");
-});
+if (logoutButton)
+  logoutButton.onclick = () =>
+    runTask(async () => {
+      await api("/auth/logout", { method: "POST" });
+      auth.clear();
+      location.replace("login.html");
+    });

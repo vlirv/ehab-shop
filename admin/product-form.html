@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Product editor · Ehab Shop</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="../shared/js/config.js"></script>
+    <script defer src="../shared/js/api.js"></script>
+    <script defer src="../shared/js/ui.js"></script>
+    <script defer src="../shared/js/motion.js"></script>
+    <script defer src="js/management.js"></script>
+    <script defer src="js/product-form.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../shop/index.html"
+        ><b class="logo"><i></i>Ehab Shop</b></a
+      ><button
+        class="icon theme"
+        type="button"
+        aria-label="Switch theme"
+        data-icon="theme"
+      ></button>
+      <nav>
+        <a href="index.html">Dashboard</a><a href="products.html">Products</a
+        ><a href="categories.html">Categories</a
+        ><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
+      </nav>
+      <button id="logout">Sign out</button>
+    </header>
+    <div class="wrap">
+      <small>GROUP 04 / ADMIN</small>
+      <h1>Product editor</h1>
+      <div id="message" role="status"></div>
+      <main>
+        <form class="login">
+          <label
+            >Name<input
+              name="name"
+              type="text"
+              required
+              aria-describedby="name-error" /><small
+              id="name-error"
+              role="alert"
+            ></small></label
+          ><label
+            >Category<select name="category_id">
+              <option value="">Uncategorized</option></select
+            ><small id="category_id-error"></small></label
+          ><label
+            >Price<input
+              name="price"
+              type="number"
+              min="0"
+              step=".01"
+              required
+              aria-describedby="price-error" /><small
+              id="price-error"
+              role="alert"
+            ></small></label
+          ><label
+            >Stock<input
+              name="stock"
+              type="number"
+              required
+              min="0"
+              aria-describedby="stock-error" /><small
+              id="stock-error"
+              role="alert"
+            ></small></label
+          ><label
+            >Image URL<input
+              name="image_url"
+              type="url"
+              aria-describedby="image_url-error" /><small
+              id="image_url-error"
+              role="alert"
+            ></small></label
+          ><img hidden width="120" alt="Product preview" /><label
+            >Description<textarea name="description"></textarea
+            ><small id="description-error"></small></label
+          ><button>Save product</button>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

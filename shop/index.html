@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Shop · Ehab Shop</title>
+    <link rel="preload" href="../assets/images/sony.webp" as="image" />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/shop.css" />
+    <script defer src="../shared/js/config.js"></script>
+    <script defer src="../shared/js/api.js"></script>
+    <script defer src="../shared/js/ui.js"></script>
+    <script defer src="../shared/js/motion.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/index.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a href="index.html"
+        ><b class="logo"><i></i>Ehab Shop</b></a
+      >
+      <nav>
+        <a href="index.html#catalog">Shop</a
+        ><a href="index.html#story">Spotlight</a
+        ><a href="orders.html">My orders</a>
+      </nav>
+      <div class="tools">
+        <button
+          class="icon search"
+          type="button"
+          aria-label="Search products"
+          data-icon="search"
+        ></button
+        ><button
+          class="icon theme"
+          type="button"
+          aria-label="Switch theme"
+          data-icon="theme"
+        ></button
+        ><button
+          class="icon heart"
+          type="button"
+          aria-label="Saved products"
+          data-icon="heart"
+        ></button
+        ><a class="account" href="login.html">Log in</a
+        ><button class="cart" aria-label="Shopping bag 0">
+          <span data-icon="bag"></span><b>0</b></button
+        ><button
+          class="icon menu"
+          type="button"
+          aria-label="Menu"
+          data-icon="menu"
+        ></button>
+      </div>
+    </header>
+    <dialog id="mobile" aria-label="Navigation">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close menu"
+        data-icon="close"
+      ></button
+      ><a href="index.html#catalog">Shop</a
+      ><a href="index.html#story">Spotlight</a
+      ><a href="orders.html">My orders</a
+      ><a href="login.html" class="account">Log in</a
+      ><button
+        class="icon theme"
+        type="button"
+        aria-label="Switch theme"
+        data-icon="theme"
+      ></button>
+    </dialog>
+    <dialog id="finder" aria-label="Search products">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close search"
+        data-icon="close"
+      ></button
+      ><label
+        >Search products<input
+          autofocus
+          type="search"
+          placeholder="Search by product name"
+      /></label>
+      <div></div>
+    </dialog>
+    <dialog id="quick" aria-label="Quick view">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close product"
+        data-icon="close"
+      ></button>
+      <div></div>
+    </dialog>
+    <dialog id="bag" aria-label="Shopping bag">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close bag"
+        data-icon="close"
+      ></button>
+      <h2>Your bag</h2>
+      <div class="basket"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <main>
+      <div id="status" role="status"></div>
+      <div id="intro" aria-hidden="true">
+        <b class="logo"><i></i>Ehab Shop</b>
+      </div>
+      <section id="hero" aria-label="Featured products" tabindex="0">
+        <div id="feature" aria-live="polite"></div>
+        <div class="rail">
+          <button
+            class="icon prev"
+            type="button"
+            aria-label="Previous product"
+            data-icon="prev"
+          ></button
+          ><button
+            class="icon next"
+            type="button"
+            aria-label="Next product"
+            data-icon="next"
+          ></button
+          ><span id="position"></span>
+        </div>
+        <a class="down" href="#catalog">Explore shop ↓</a>
+      </section>
+      <section id="catalog">
+        <div class="line">
+          <h2>Shop tech<sup aria-live="polite"></sup></h2>
+          <button id="filters" class="outline">
+            <span data-icon="filter"></span> Filters
+          </button>
+        </div>
+        <div id="choices" aria-label="Categories"></div>
+        <form id="options" hidden>
+          <label>Search<input type="search" name="search" /></label>
+          <label
+            >Minimum price<input type="number" min="0" step="any" name="min"
+          /></label>
+          <label
+            >Maximum price<input type="number" min="0" step="any" name="max"
+          /></label>
+          <label
+            >Sort<select name="sort">
+              <option value="">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="low">Price ↑</option>
+              <option value="high">Price ↓</option>
+              <option value="name">Name</option>
+            </select></label
+          ><button type="reset">Clear filters</button>
+        </form>
+        <div id="chips"></div>
+        <div id="grid" aria-label="Products"></div>
+        <div id="pages"></div>
+      </section>
+      <section id="story" hidden></section>
+      <noscript
+        ><p>
+          Catalogue snapshot · Enable JavaScript for live stock, accounts and
+          shopping.
+        </p>
+        <details>
+          <summary>Apple 20W USB-C Power Adapter · 220 LYD</summary>
+          <pre>
+Fast charging for iPhone and iPad with Apple&#x27;s original 20W adapter.
+
+## Overview
+Brand: Apple
+Model: 20W USB-C Power Adapter
+## Performance
+Max Output: 20W
+## Connectivity
+Ports: 1 × USB-C
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Anker 735 Charger (GaNPrime 65W) · 680 LYD</summary>
+          <pre>
+One small charger for laptop, phone and earbuds at the same time.
+
+## Overview
+Brand: Anker
+Model: 735 Charger (GaNPrime 65W)
+## Performance
+Max Output: 65W
+Technology: GaN
+## Connectivity
+Ports: 2 × USB-C, 1 × USB-A
+## In the box &amp; warranty
+Warranty: 18 months</pre>
+        </details>
+        <details>
+          <summary>Anker 737 Power Bank 24,000mAh 140W · 1260 LYD</summary>
+          <pre>
+A big power bank that can charge a laptop, with a smart display that shows power in and out.
+
+## Overview
+Brand: Anker
+Model: 737 Power Bank (PowerCore 24K)
+## Battery
+Capacity: 24,000 mAh
+Max Output: 140W
+## Connectivity
+Ports: 2 × USB-C, 1 × USB-A
+## Design
+Display: Smart digital display
+Weight: 630 g
+## In the box &amp; warranty
+Warranty: 18 months</pre>
+        </details>
+        <details>
+          <summary>Xiaomi Smart Band 9 · 565 LYD</summary>
+          <pre>
+A light fitness band with an AMOLED screen and up to 21 days of battery.
+
+## Overview
+Brand: Xiaomi
+Model: Smart Band 9
+Compatible With: Android, iOS
+## Display
+Size: 1.62 inches
+Type: AMOLED
+## Health
+Sensors: Heart rate, SpO₂, sleep
+Workout Modes: 150+
+## Battery
+Battery Life: Up to 21 days
+## Design
+Water Resistance: 5ATM
+Weight: 15.8 g (without strap)
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Samsung Galaxy Watch7 44mm · 3800 LYD</summary>
+          <pre>
+A Wear OS smartwatch with advanced health tracking and a bright AMOLED screen.
+
+## Overview
+Brand: Samsung
+Model: Galaxy Watch7
+Compatible With: Android
+## Display
+Size: 1.5 inches
+Type: Super AMOLED
+Resolution: 480 × 480
+## Performance
+Processor: Exynos W1000
+Storage: 32GB
+## Battery
+Battery Capacity: 425 mAh
+## Design
+Water Resistance: 5ATM + IP68
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Apple Watch Series 10 46mm GPS · 4955 LYD</summary>
+          <pre>
+The thinnest Apple Watch, with a bigger always-on display, ECG and sleep tracking.
+
+## Overview
+Brand: Apple
+Model: Watch Series 10
+Compatible With: iPhone
+## Display
+Size: 46 mm case
+Type: Always-on wide-angle OLED
+## Health
+Sensors: Heart rate, ECG, blood oxygen, temperature
+Features: Sleep tracking, fall detection
+## Battery
+Battery Life: Up to 18 hours
+## Design
+Water Resistance: 50 m (WR50)
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>JBL Charge 5 Portable Speaker · 2065 LYD</summary>
+          <pre>
+Powerful sound, 20 hours of play and a built-in power bank to charge your phone.
+
+## Overview
+Brand: JBL
+Model: Charge 5
+Type: Portable Bluetooth speaker
+## Audio
+Output Power: 30W + 10W
+## Battery
+Battery Life: Up to 20 hours
+Power Bank: Yes (USB-A out)
+## Connectivity
+Connection: Bluetooth 5.1
+PartyBoost: Yes
+## Design
+Water Resistance: IP67
+Weight: 960 g
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>JBL Flip 6 Portable Speaker · 1490 LYD</summary>
+          <pre>
+Bold JBL sound in a waterproof speaker that goes anywhere.
+
+## Overview
+Brand: JBL
+Model: Flip 6
+Type: Portable Bluetooth speaker
+## Audio
+Output Power: 20W + 10W
+## Battery
+Battery Life: Up to 12 hours
+Charging: USB-C
+## Connectivity
+Connection: Bluetooth 5.1
+PartyBoost: Yes
+## Design
+Water Resistance: IP67
+Weight: 550 g
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>HyperX Cloud III Gaming Headset · 1145 LYD</summary>
+          <pre>
+A comfortable wired gaming headset with 53mm drivers and DTS spatial audio.
+
+## Overview
+Brand: HyperX
+Model: Cloud III
+Type: Wired gaming headset
+## Audio
+Driver Size: 53 mm
+Spatial Audio: DTS Headphone:X
+Microphone: Detachable, noise-cancelling
+## Connectivity
+Connection: 3.5mm, USB-C, USB-A
+Compatible With: PC, PS5, Xbox, Switch
+## In the box &amp; warranty
+Warranty: 2 years</pre>
+        </details>
+        <details>
+          <summary>Samsung Galaxy Buds3 Pro · 2875 LYD</summary>
+          <pre>
+Premium earbuds with intelligent ANC and Hi-Fi sound, made for Galaxy phones.
+
+## Overview
+Brand: Samsung
+Model: Galaxy Buds3 Pro
+Type: In-ear earbuds
+## Audio
+Noise Cancelling: Adaptive ANC
+Hi-Res: 24-bit Hi-Fi (Galaxy)
+## Battery
+Battery Life: Up to 6 hours (26 hours with case)
+## Connectivity
+Connection: Bluetooth 5.4
+## Design
+Water Resistance: IP57
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Sony WH-1000XM5 Wireless Headphones · 4610 LYD</summary>
+          <pre>
+Industry-leading noise cancelling and 30 hours of battery in a light, comfortable design.
+
+## Overview
+Brand: Sony
+Model: WH-1000XM5
+Type: Over-ear headphones
+## Audio
+Driver Size: 30 mm
+Noise Cancelling: Active (ANC), 8 microphones
+Hi-Res: LDAC
+## Battery
+Battery Life: Up to 30 hours (ANC on)
+Quick Charge: 3 min = 3 hours
+## Connectivity
+Connection: Bluetooth 5.2, 3.5mm cable
+Multipoint: Yes
+## Design
+Weight: 250 g
+## In the box &amp; warranty
+In the box: Headphones, carrying case, USB-C cable, audio cable
+Warranty: 1 year
+@was 5185</pre>
+        </details>
+        <details>
+          <summary>Apple AirPods Pro 2 (USB-C) · 2875 LYD</summary>
+          <pre>
+Active noise cancellation, adaptive audio and a USB-C case with Find My.
+
+## Overview
+Brand: Apple
+Model: AirPods Pro (2nd generation)
+Type: In-ear earbuds
+## Audio
+Chip: Apple H2
+Noise Cancelling: Active (ANC) + Transparency
+## Battery
+Battery Life: Up to 6 hours (30 hours with case)
+Charging Case: USB-C, MagSafe, wireless
+## Connectivity
+Connection: Bluetooth 5.3
+## Design
+Water Resistance: IP54
+## In the box &amp; warranty
+In the box: AirPods Pro, MagSafe case (USB-C), ear tips (4 sizes), USB-C cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Redragon K552 Kumara Mechanical Keyboard · 450 LYD</summary>
+          <pre>
+A budget mechanical keyboard built to last, with a metal plate and red backlight.
+
+## Overview
+Brand: Redragon
+Model: K552 Kumara
+Type: Mechanical keyboard, TKL
+## Performance
+Switches: Outemu Blue
+## Connectivity
+Connection: USB wired
+## Design
+Backlight: Red LED
+Layout: 87 keys
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>
+            Keychron K8 Pro Wireless Mechanical Keyboard · 1260 LYD
+          </summary>
+          <pre>
+A hot-swappable wireless TKL keyboard that works with Mac and Windows.
+
+## Overview
+Brand: Keychron
+Model: K8 Pro
+Type: Mechanical keyboard, TKL
+## Performance
+Switches: Gateron G Pro, hot-swappable
+Programmable: QMK / VIA
+## Connectivity
+Connection: Bluetooth 5.1, USB-C wired
+## Battery
+Battery Capacity: 4000 mAh
+## Design
+Backlight: RGB
+Layout: 87 keys
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>
+            Logitech G PRO X Superlight 2 Wireless Mouse · 1835 LYD
+          </summary>
+          <pre>
+A 60g wireless esports mouse with the HERO 2 sensor, trusted by pro players.
+
+## Overview
+Brand: Logitech G
+Model: PRO X Superlight 2
+Type: Wireless gaming mouse
+## Performance
+Sensor: HERO 2
+Max DPI: 32,000
+Polling Rate: Up to 8,000Hz
+## Battery
+Battery Life: Up to 95 hours
+Charging: USB-C
+## Connectivity
+Connection: LIGHTSPEED wireless
+## Design
+Weight: 60 g
+## In the box &amp; warranty
+Warranty: 2 years</pre>
+        </details>
+        <details>
+          <summary>Microsoft Xbox Wireless Controller · 750 LYD</summary>
+          <pre>
+The classic Xbox controller with textured grips, for Xbox, PC and phones.
+
+## Overview
+Brand: Microsoft
+Model: Xbox Wireless Controller
+Compatible With: Xbox Series X|S, PC, Android, iOS
+## Connectivity
+Connection: Xbox Wireless, Bluetooth, USB-C
+## Battery
+Power: 2 × AA batteries
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Sony DualSense Wireless Controller · 865 LYD</summary>
+          <pre>
+Feel every game with haptic feedback and adaptive triggers. For PS5 and PC.
+
+## Overview
+Brand: Sony
+Model: DualSense
+Compatible With: PS5, PC
+## Connectivity
+Connection: Bluetooth, USB-C
+## Battery
+Charging: USB-C
+## Design
+Features: Haptic feedback, adaptive triggers, built-in mic
+## In the box &amp; warranty
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Nintendo Switch 2 · 5185 LYD</summary>
+          <pre>
+Play at home on the TV in 4K or on the go with a big 7.9-inch 120Hz screen.
+
+## Overview
+Brand: Nintendo
+Model: Switch 2
+Release Year: 2025
+## Display
+Size: 7.9 inches
+Resolution: 1920 × 1080
+Refresh Rate: Up to 120Hz, HDR
+## Performance
+Storage: 256GB (microSD Express)
+TV Output: Up to 4K
+## Design
+Weight: 534 g (with Joy-Con 2)
+## In the box &amp; warranty
+In the box: Console, 2 Joy-Con 2, dock, grip, HDMI cable, AC adapter
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Sony PlayStation 5 Slim Digital 1TB · 5765 LYD</summary>
+          <pre>
+The slim PS5 for digital games, with ultra-fast load times and the DualSense controller.
+
+## Overview
+Brand: Sony
+Model: PlayStation 5 Slim Digital Edition
+Release Year: 2023
+## Performance
+CPU: 8-core AMD Zen 2
+GPU: AMD RDNA 2 (10.3 TFLOPS)
+Storage: 1TB SSD
+Output: Up to 4K 120Hz
+## Connectivity
+Wi-Fi: Wi-Fi 6
+Ports: HDMI 2.1, 2 × USB-C, 2 × USB-A, Ethernet
+## Design
+Disc Drive: Not included
+## In the box &amp; warranty
+In the box: Console, DualSense controller, HDMI cable, power cord
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Sony PlayStation 5 Pro 2TB · 8075 LYD</summary>
+          <pre>
+The most powerful PlayStation, with an upgraded GPU, PSSR upscaling and a 2TB SSD.
+
+## Overview
+Brand: Sony
+Model: PlayStation 5 Pro
+Release Year: 2024
+## Performance
+CPU: 8-core AMD Zen 2
+GPU: Upgraded AMD RDNA graphics
+Storage: 2TB SSD
+Output: Up to 4K 120Hz, 8K
+## Connectivity
+Wi-Fi: Wi-Fi 7
+Ports: HDMI 2.1, 2 × USB-C, 2 × USB-A, Ethernet
+## Design
+Disc Drive: Not included (sold separately)
+## In the box &amp; warranty
+In the box: Console, DualSense controller, HDMI cable, power cord, USB cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Kingston NV3 1TB NVMe SSD · 680 LYD</summary>
+          <pre>
+An affordable 1TB SSD upgrade that makes any PC start and load much faster.
+
+## Overview
+Brand: Kingston
+Model: NV3
+Type: M.2 2280 NVMe SSD
+## Performance
+Capacity: 1TB
+Interface: PCIe 4.0 x4
+Read Speed: Up to 6,000 MB/s
+Write Speed: Up to 4,000 MB/s
+## In the box &amp; warranty
+Warranty: 3 years</pre>
+        </details>
+        <details>
+          <summary>Samsung 990 PRO 2TB NVMe SSD · 1950 LYD</summary>
+          <pre>
+A top-tier PCIe 4.0 SSD for fast game loading and creative work.
+
+## Overview
+Brand: Samsung
+Model: 990 PRO
+Type: M.2 2280 NVMe SSD
+## Performance
+Capacity: 2TB
+Interface: PCIe 4.0 x4
+Read Speed: Up to 7,450 MB/s
+Write Speed: Up to 6,900 MB/s
+## Design
+Compatible With: PC and PlayStation 5
+## In the box &amp; warranty
+Warranty: 5 years
+@was 2300</pre>
+        </details>
+        <details>
+          <summary>
+            Corsair Vengeance 32GB (2x16GB) DDR5-6000 · 1145 LYD
+          </summary>
+          <pre>
+A fast 32GB DDR5 kit tuned for AMD and Intel gaming builds.
+
+## Overview
+Brand: Corsair
+Model: Vengeance DDR5
+Type: Desktop RAM
+## Performance
+Capacity: 32GB (2 × 16GB)
+Memory Type: DDR5
+Speed: 6000 MT/s
+Latency: CL30
+## Design
+Heat Spreader: Aluminium, low profile
+## In the box &amp; warranty
+Warranty: Lifetime limited</pre>
+        </details>
+        <details>
+          <summary>Intel Core Ultra 5 225F · 2300 LYD</summary>
+          <pre>
+Intel&#x27;s Core Ultra (Series 2) desktop chip with 10 cores, for the LGA1851 platform.
+
+## Overview
+Brand: Intel
+Model: Core Ultra 5 225F
+Socket: LGA 1851
+## Performance
+Cores: 10 (6 P-cores + 4 E-cores)
+Max Turbo: 4.9 GHz
+Cache: 20MB
+Integrated Graphics: None (needs a graphics card)
+## Power &amp; Cooling
+Base Power: 65W
+Cooler: Not included
+## Memory
+Memory Support: DDR5
+## In the box &amp; warranty
+Warranty: 3 years</pre>
+        </details>
+        <details>
+          <summary>AMD Ryzen 5 7600 · 2300 LYD</summary>
+          <pre>
+A 6-core AM5 processor with a cooler in the box: the smart start for a gaming PC.
+
+## Overview
+Brand: AMD
+Model: Ryzen 5 7600
+Socket: AM5
+## Performance
+Cores / Threads: 6 / 12
+Base / Boost Clock: 3.8 / 5.1 GHz
+L3 Cache: 32MB
+Integrated Graphics: Radeon Graphics
+## Power &amp; Cooling
+TDP: 65W
+Cooler: Wraith Stealth included
+## Memory
+Memory Support: DDR5
+## In the box &amp; warranty
+Warranty: 3 years</pre>
+        </details>
+        <details>
+          <summary>AMD Ryzen 7 9800X3D · 5530 LYD</summary>
+          <pre>
+The fastest gaming processor, with 3D V-Cache, for the AM5 platform.
+
+## Overview
+Brand: AMD
+Model: Ryzen 7 9800X3D
+Socket: AM5
+## Performance
+Cores / Threads: 8 / 16
+Base / Boost Clock: 4.7 / 5.2 GHz
+L3 Cache: 96MB
+Integrated Graphics: Radeon Graphics
+## Power &amp; Cooling
+TDP: 120W
+Cooler: Not included
+## Memory
+Memory Support: DDR5
+## In the box &amp; warranty
+Warranty: 3 years</pre>
+        </details>
+        <details>
+          <summary>AMD Radeon RX 9070 XT 16GB · 6920 LYD</summary>
+          <pre>
+AMD&#x27;s RDNA 4 card with 16GB of memory and FSR 4 upscaling.
+
+## Overview
+Brand: AMD
+Model: Radeon RX 9070 XT
+Architecture: RDNA 4
+## Performance
+Stream Processors: 4096 (64 CUs)
+Memory: 16GB GDDR6
+Memory Bus: 256-bit
+Features: FSR 4, Ray Tracing
+## Power &amp; Cooling
+Board Power: 304W
+Recommended PSU: 750W
+## Connectivity
+Interface: PCIe 5.0
+Outputs: HDMI 2.1b, DisplayPort 2.1a
+## In the box &amp; warranty
+Warranty: 2 years</pre>
+        </details>
+        <details>
+          <summary>NVIDIA GeForce RTX 5060 Ti 16GB · 4955 LYD</summary>
+          <pre>
+A 16GB mid-range card for 1080p and 1440p gaming with DLSS 4.
+
+## Overview
+Brand: NVIDIA
+Model: GeForce RTX 5060 Ti
+Architecture: Blackwell
+## Performance
+CUDA Cores: 4608
+Memory: 16GB GDDR7
+Memory Bus: 128-bit
+Features: DLSS 4, Ray Tracing
+## Power &amp; Cooling
+Graphics Card Power: 180W
+Recommended PSU: 450W
+## Connectivity
+Interface: PCIe 5.0
+Outputs: HDMI 2.1b, 3 × DisplayPort 2.1b
+## In the box &amp; warranty
+Warranty: 2 years</pre>
+        </details>
+        <details>
+          <summary>NVIDIA GeForce RTX 5070 12GB · 6340 LYD</summary>
+          <pre>
+Blackwell graphics with DLSS 4 for high frame rates at 1440p.
+
+## Overview
+Brand: NVIDIA
+Model: GeForce RTX 5070
+Architecture: Blackwell
+## Performance
+CUDA Cores: 6144
+Memory: 12GB GDDR7
+Memory Bus: 192-bit
+Features: DLSS 4, Ray Tracing
+## Power &amp; Cooling
+Graphics Card Power: 250W
+Recommended PSU: 650W
+## Connectivity
+Interface: PCIe 5.0
+Outputs: HDMI 2.1b, 3 × DisplayPort 2.1b
+## In the box &amp; warranty
+Warranty: 2 years</pre>
+        </details>
+        <details>
+          <summary>Dell 24 S2425H Full HD 100Hz · 1490 LYD</summary>
+          <pre>
+A slim 24-inch IPS monitor with built-in speakers, perfect for office and study.
+
+## Overview
+Brand: Dell
+Model: S2425H
+## Display
+Size: 23.8 inches
+Resolution: 1920 × 1080 (Full HD)
+Panel: IPS
+Refresh Rate: 100Hz
+Response Time: 4ms
+## Connectivity
+Ports: 2 × HDMI, 3.5mm audio out
+Speakers: 2 × 5W
+## Design
+Stand: Tilt
+VESA Mount: 100 × 100
+## In the box &amp; warranty
+In the box: Monitor, stand, power cable, HDMI cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>
+            LG UltraGear 27GR75Q 27-inch QHD IPS 165Hz · 3455 LYD
+          </summary>
+          <pre>
+A flat 27-inch IPS gaming monitor with accurate colours, G-Sync compatibility and a height-adjust stand.
+
+## Overview
+Brand: LG
+Model: UltraGear 27GR75Q-B
+## Display
+Size: 27 inches
+Resolution: 2560 × 1440 (QHD)
+Panel: IPS
+Refresh Rate: 165Hz
+Response Time: 1ms (GtG)
+HDR: HDR10
+## Connectivity
+Ports: 2 × HDMI, DisplayPort, headphone out
+## Design
+Stand: Height, tilt, pivot
+VESA Mount: 100 × 100
+## In the box &amp; warranty
+In the box: Monitor, stand, power adapter, DisplayPort cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Samsung Odyssey G5 27-inch QHD 165Hz · 3220 LYD</summary>
+          <pre>
+A curved 27-inch QHD gaming monitor with 165Hz and 1ms response for smooth, sharp games.
+
+## Overview
+Brand: Samsung
+Model: Odyssey G5 (G55C)
+## Display
+Size: 27 inches, 1000R curved
+Resolution: 2560 × 1440 (QHD)
+Panel: VA
+Refresh Rate: 165Hz
+Response Time: 1ms (MPRT)
+HDR: HDR10
+## Connectivity
+Ports: HDMI 2.0, DisplayPort 1.2
+## Design
+Stand: Tilt
+VESA Mount: 75 × 75
+## In the box &amp; warranty
+In the box: Monitor, stand, power adapter, HDMI cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Apple iMac 24-inch (M4) 16GB 256GB · 15005 LYD</summary>
+          <pre>
+An all-in-one computer with a 4.5K Retina display, the M4 chip and colourful design.
+
+## Overview
+Brand: Apple
+Model: iMac 24-inch (M4)
+Type: All-in-One
+Operating System: macOS
+## Performance
+CPU: Apple M4, 8-core
+GPU: 8-core Apple GPU
+RAM: 16GB unified memory
+## Storage
+Main Storage: 256GB SSD
+## Display
+Size: 24 inches
+Resolution: 4480 × 2520 (4.5K)
+## Connectivity
+Wi-Fi: Wi-Fi 6E
+Bluetooth: 5.3
+Ports: 2 × Thunderbolt / USB 4
+## Design
+Webcam: 12MP Center Stage
+Weight: 4.4 kg
+## In the box &amp; warranty
+In the box: iMac, Magic Keyboard, Magic Mouse, power adapter
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Voltix Office Plus i5 · 7495 LYD</summary>
+          <pre>
+A quiet, compact PC for offices and homes: fast to start, smooth with many tabs and Office apps.
+
+## Overview
+Brand: Voltix
+Model: Office Plus
+Type: Office mini-tower
+Operating System: Windows 11 Pro
+## Performance
+CPU: Intel Core i5-14400 (10 cores)
+GPU: Intel UHD Graphics 730
+RAM: 16GB DDR4-3200
+Max RAM: 64GB
+## Storage
+Main Storage: 512GB NVMe SSD
+## Power &amp; Cooling
+Power Supply: 500W 80+ Bronze
+Cooling: Silent air cooler
+## Connectivity
+Ethernet: 1Gb
+Ports: 6 × USB-A, HDMI, DisplayPort, VGA
+## Design
+Case: Micro-ATX mini-tower
+## In the box &amp; warranty
+In the box: PC, power cable, keyboard and mouse
+Warranty: 2 years (Voltix)</pre>
+        </details>
+        <details>
+          <summary>Voltix Gamer Pro Ryzen 7 RTX 4070 Super · 20780 LYD</summary>
+          <pre>
+Our ready-to-play gaming PC, built and tested in-house: Ryzen 7 7800X3D with RTX 4070 Super for 1440p gaming.
+
+## Overview
+Brand: Voltix
+Model: Gamer Pro
+Type: Gaming Tower
+Operating System: Windows 11 Pro
+## Performance
+CPU: AMD Ryzen 7 7800X3D (8 cores)
+GPU: NVIDIA GeForce RTX 4070 Super
+VRAM: 12GB GDDR6X
+RAM: 32GB DDR5-6000 (2 × 16GB)
+Max RAM: 192GB
+## Storage
+Main Storage: 1TB NVMe Gen4 SSD
+Second Storage: Free M.2 slot
+## Power &amp; Cooling
+Power Supply: 750W 80+ Gold
+Cooling: 240mm liquid cooler, 4 ARGB fans
+## Connectivity
+Wi-Fi: Wi-Fi 6E
+Bluetooth: 5.3
+Ethernet: 2.5Gb
+Ports: USB-C, 6 × USB-A, HDMI, 3 × DisplayPort
+## Design
+Case: Mid-tower, tempered glass
+## In the box &amp; warranty
+In the box: PC, power cable, Wi-Fi antenna
+Warranty: 2 years (Voltix)</pre>
+        </details>
+        <details>
+          <summary>Lenovo IdeaPad Slim 3 15 i5 512GB · 6340 LYD</summary>
+          <pre>
+An everyday laptop for study and office work, with a 15.6-inch Full HD screen and a fast SSD.
+
+## Overview
+Brand: Lenovo
+Model: IdeaPad Slim 3 15
+Operating System: Windows 11 Home
+## Performance
+CPU: Intel Core i5-12450H (8 cores)
+GPU: Intel UHD Graphics
+RAM: 8GB
+Storage: 512GB SSD
+## Display
+Size: 15.6 inches
+Resolution: 1920 × 1080 (Full HD)
+Type: IPS, anti-glare
+Refresh Rate: 60Hz
+## Battery
+Battery Life: Up to 8 hours
+Charger: 65W USB-C
+## Connectivity
+Wi-Fi: Wi-Fi 6
+Ports: USB-C, 2 × USB-A, HDMI, 3.5mm audio
+## Design
+Webcam: 1080p with privacy shutter
+Weight: 1.6 kg
+## In the box &amp; warranty
+In the box: Laptop, 65W charger
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>ASUS ROG Strix G16 i7 RTX 4060 · 16160 LYD</summary>
+          <pre>
+A 16-inch 165Hz gaming laptop with an Intel Core i7 HX processor and GeForce RTX 4060 graphics.
+
+## Overview
+Brand: ASUS
+Model: ROG Strix G16 (G614JV)
+Release Year: 2023
+Operating System: Windows 11 Home
+## Performance
+CPU: Intel Core i7-13650HX (14 cores)
+GPU: NVIDIA GeForce RTX 4060
+VRAM: 8GB GDDR6
+RAM: 16GB DDR5
+Storage: 1TB PCIe 4.0 NVMe SSD
+## Display
+Size: 16 inches
+Resolution: 1920 × 1200 (FHD+)
+Type: IPS
+Refresh Rate: 165Hz
+## Battery
+Battery Capacity: 90Wh
+Charger: 240W
+## Connectivity
+Wi-Fi: Wi-Fi 6E
+Ports: USB-C, 2 × USB-A, HDMI 2.1, Ethernet, 3.5mm audio
+## Design
+Keyboard: RGB backlit
+Webcam: 720p
+Weight: 2.5 kg
+## In the box &amp; warranty
+In the box: Laptop, 240W power adapter
+Warranty: 1 year
+@was 17315</pre>
+        </details>
+        <details>
+          <summary>
+            Apple MacBook Air 13-inch (M4) 16GB 256GB · 11540 LYD
+          </summary>
+          <pre>
+Silent, fan-free and all-day battery: the M4 chip with 16GB of memory in a 1.24 kg body.
+
+## Overview
+Brand: Apple
+Model: MacBook Air 13-inch (M4)
+Release Year: 2025
+Operating System: macOS
+## Performance
+CPU: Apple M4, 10-core
+GPU: 8-core Apple GPU
+RAM: 16GB unified memory
+Storage: 256GB SSD
+## Display
+Size: 13.6 inches
+Resolution: 2560 × 1664
+Type: Liquid Retina (IPS)
+Brightness: 500 nits
+## Battery
+Battery Life: Up to 18 hours
+Charger: 30W USB-C
+## Connectivity
+Wi-Fi: Wi-Fi 6E
+Bluetooth: 5.3
+Ports: 2 × Thunderbolt 4, MagSafe 3, 3.5mm audio
+## Design
+Keyboard: Backlit Magic Keyboard, Touch ID
+Webcam: 12MP Center Stage
+Weight: 1.24 kg
+## In the box &amp; warranty
+In the box: MacBook Air, 30W USB-C adapter, USB-C to MagSafe 3 cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Xiaomi Pad 7 128GB · 4610 LYD</summary>
+          <pre>
+A sharp 3.2K 144Hz screen and Snapdragon power at a mid-range price.
+
+## Overview
+Brand: Xiaomi
+Model: Pad 7
+Release Year: 2025
+Operating System: HyperOS 2
+## Performance
+Processor: Snapdragon 7+ Gen 3
+RAM: 8GB
+Storage: 128GB
+## Display
+Size: 11.2 inches
+Type: LCD
+Resolution: 3200 × 2136 (3.2K)
+Refresh Rate: 144Hz
+## Camera
+Rear Camera: 13MP
+Front Camera: 8MP
+## Battery
+Battery Capacity: 8850 mAh
+Wired Charging: 45W
+## Connectivity
+Wi-Fi: Wi-Fi 7
+Bluetooth: 5.4
+USB: USB-C
+## Design
+Weight: 500 g
+## In the box &amp; warranty
+In the box: Tablet, USB-C cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Samsung Galaxy Tab S10 FE 128GB · 5765 LYD</summary>
+          <pre>
+A big 10.9-inch screen, S Pen in the box and IP68 water resistance, made for study and entertainment.
+
+## Overview
+Brand: Samsung
+Model: Galaxy Tab S10 FE
+Release Year: 2025
+Operating System: Android 15, One UI
+## Performance
+Processor: Samsung Exynos 1580
+RAM: 8GB
+Storage: 128GB
+Expandable Storage: microSD up to 2TB
+## Display
+Size: 10.9 inches
+Type: LCD
+Resolution: 2304 × 1440
+Refresh Rate: 90Hz
+## Camera
+Rear Camera: 13MP
+Front Camera: 12MP Ultra Wide
+## Battery
+Battery Capacity: 8000 mAh
+Wired Charging: 45W
+## Connectivity
+Wi-Fi: Wi-Fi 6
+Bluetooth: 5.3
+USB: USB-C
+## Design
+Water Resistance: IP68
+Weight: 497 g
+Stylus: S Pen included
+## In the box &amp; warranty
+In the box: Tablet, S Pen, USB-C cable
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Apple iPad Air 11-inch (M3) 128GB · 6920 LYD</summary>
+          <pre>
+Thin, light and fast: the M3 chip and a Liquid Retina display, with support for Apple Pencil Pro.
+
+## Overview
+Brand: Apple
+Model: iPad Air 11-inch (M3)
+Release Year: 2025
+Operating System: iPadOS 18
+## Performance
+Processor: Apple M3 (8-core CPU)
+GPU: 9-core Apple GPU
+RAM: 8GB
+Storage: 128GB
+## Display
+Size: 11 inches
+Type: Liquid Retina (IPS)
+Resolution: 2360 × 1640
+Refresh Rate: 60Hz
+## Camera
+Rear Camera: 12MP Wide
+Front Camera: 12MP landscape
+## Battery
+Battery Life: Up to 10 hours
+## Connectivity
+Wi-Fi: Wi-Fi 6E
+Bluetooth: 5.3
+USB: USB-C
+Security: Touch ID
+## Design
+Weight: 460 g
+Pencil Support: Apple Pencil Pro, USB-C
+## In the box &amp; warranty
+In the box: iPad Air, USB-C charge cable (1 m)
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Xiaomi Redmi Note 14 Pro 5G 256GB · 4030 LYD</summary>
+          <pre>
+Great value: a 200MP main camera, 120Hz AMOLED screen, IP68 protection and 45W fast charging.
+
+## Overview
+Brand: Xiaomi
+Model: Redmi Note 14 Pro 5G
+Release Year: 2025
+Operating System: Android 14, HyperOS
+## Performance
+Processor: MediaTek Dimensity 7300-Ultra
+RAM: 8GB
+Storage: 256GB
+## Display
+Size: 6.67 inches
+Type: AMOLED
+Resolution: 2712 × 1220 (1.5K)
+Refresh Rate: 120Hz
+## Camera
+Rear Camera: 200MP + 8MP Ultra Wide + 2MP Macro
+Front Camera: 20MP
+Video Recording: 4K at 30fps
+## Battery
+Battery Capacity: 5110 mAh
+Wired Charging: 45W
+## Connectivity
+5G: Yes
+Bluetooth: 5.4
+NFC: Yes
+USB: USB-C
+SIM: Dual Nano-SIM
+## Design
+Water Resistance: IP68
+Weight: 190 g
+## In the box &amp; warranty
+In the box: Phone, 45W charger, USB-C cable, case
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Google Pixel 9 Pro 128GB · 11540 LYD</summary>
+          <pre>
+Google&#x27;s AI phone with the Tensor G4 chip, 16GB of RAM and one of the best cameras for photos at night.
+
+## Overview
+Brand: Google
+Model: Pixel 9 Pro
+Release Year: 2024
+Operating System: Android 14 (7 years of updates)
+## Performance
+Processor: Google Tensor G4
+RAM: 16GB
+Storage: 128GB
+## Display
+Size: 6.3 inches
+Type: Super Actua LTPO OLED
+Resolution: 2856 × 1280
+Refresh Rate: 1–120Hz
+## Camera
+Rear Camera: 50MP Wide + 48MP Ultra Wide + 48MP 5x Telephoto
+Front Camera: 42MP
+Video Recording: 8K at 30fps
+## Battery
+Battery Capacity: 4700 mAh
+Wired Charging: 27W
+Wireless Charging: Yes (Qi)
+## Connectivity
+5G: Yes
+Wi-Fi: Wi-Fi 7
+Bluetooth: 5.3
+NFC: Yes
+USB: USB-C 3.2
+## Design
+Water Resistance: IP68
+Weight: 199 g
+## In the box &amp; warranty
+In the box: Phone, USB-C to USB-C cable, Quick Switch adapter
+Warranty: 1 year</pre>
+        </details>
+        <details>
+          <summary>Samsung Galaxy S25 Ultra 256GB · 15005 LYD</summary>
+          <pre>
+Samsung&#x27;s flagship with a 200MP camera, built-in S Pen and a 6.9-inch QHD+ display, powered by Snapdragon 8 Elite.
+
+## Overview
+Brand: Samsung
+Model: Galaxy S25 Ultra
+Release Year: 2025
+Operating System: Android 15, One UI 7
+## Performance
+Processor: Snapdragon 8 Elite for Galaxy
+RAM: 12GB
+Storage: 256GB
+Expandable Storage: No
+## Display
+Size: 6.9 inches
+Type: Dynamic AMOLED 2X
+Resolution: 3120 × 1440 (QHD+)
+Refresh Rate: 1–120Hz adaptive
+## Camera
+Rear Camera: 200MP Wide + 50MP Ultra Wide + 50MP 5x + 10MP 3x
+Front Camera: 12MP
+Video Recording: 8K at 30fps
+## Battery
+Battery Capacity: 5000 mAh
+Wired Charging: 45W
+Wireless Charging: 15W
+## Connectivity
+5G: Yes
+Wi-Fi: Wi-Fi 7
+Bluetooth: 5.4
+NFC: Yes
+USB: USB-C
+SIM: Dual Nano-SIM + eSIM
+## Design
+Water Resistance: IP68
+Weight: 218 g
+Stylus: S Pen included
+## In the box &amp; warranty
+In the box: Phone, USB-C cable, SIM ejector
+Warranty: 1 year
+@was 16160</pre>
+        </details>
+        <details>
+          <summary>Apple iPhone 16 Pro 256GB · 12695 LYD</summary>
+          <pre>
+Apple&#x27;s titanium Pro iPhone with the A18 Pro chip, a 6.3-inch 120Hz display and a 48MP triple camera with 5x zoom.
+
+## Overview
+Brand: Apple
+Model: iPhone 16 Pro
+Release Year: 2024
+Operating System: iOS 18
+## Performance
+Processor: Apple A18 Pro (6-core CPU)
+GPU: 6-core Apple GPU
+RAM: 8GB
+Storage: 256GB
+Expandable Storage: No
+## Display
+Size: 6.3 inches
+Type: Super Retina XDR OLED, ProMotion
+Resolution: 2622 × 1206
+Refresh Rate: Up to 120Hz
+## Camera
+Rear Camera: 48MP Fusion + 48MP Ultra Wide + 12MP 5x Telephoto
+Front Camera: 12MP TrueDepth
+Video Recording: 4K at 120fps, Dolby Vision
+## Battery
+Battery Life: Up to 27 hours video playback
+Wired Charging: USB-C fast charging
+Wireless Charging: MagSafe up to 25W, Qi2
+## Connectivity
+5G: Yes
+Wi-Fi: Wi-Fi 7
+Bluetooth: 5.3
+NFC: Yes
+USB: USB-C (USB 3)
+SIM: Nano-SIM + eSIM
+## Design
+Water Resistance: IP68
+Weight: 199 g
+Colours: Desert, Natural, White, Black Titanium
+## In the box &amp; warranty
+In the box: iPhone, USB-C charge cable (1 m)
+Warranty: 1 year</pre>
+        </details></noscript
+      >
+    </main>
+    <footer>
+      <div>
+        <a href="index.html#catalog">Shop</a
+        ><a href="index.html#story">Spotlight</a
+        ><a href="orders.html">My orders</a
+        ><a href="../admin/login.html">Admin</a><a href="#top">Back to top ↑</a>
+      </div>
+      <b class="logo"><i></i>Ehab Shop</b
+      ><small
+        >© 2026 Ehab Shop · Product illustrations are indicative. Check model
+        details before purchase.</small
+      >
+    </footer>
+  </body>
+</html>
