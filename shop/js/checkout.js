@@ -6,7 +6,7 @@ protectedPage(async () => {
   function summarize(cart) {
     const review = one("#review");
     review.replaceChildren();
-    form.hidden = !cart.items.length;
+    form.hidden = !cart.items.length || hasStockConflict(cart);
     if (!cart.items.length) {
       review.replaceChildren(
         link("Bag empty · Shop now", "index.html#catalog"),
@@ -18,13 +18,15 @@ protectedPage(async () => {
         el("p", "line", i.quantity + " × " + i.product.name, money(i.subtotal)),
       );
     review.append(el("h2", "line", "Total", money(cart.total)));
+    if (hasStockConflict(cart))
+      review.append(link("Stock has changed. Update your bag to continue.", "cart.html", "btn"));
   }
   summarize(cart);
   document.addEventListener("bagchange", () => summarize(cartState));
   let submitting = false;
   form.onsubmit = (e) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || form.hidden || hasStockConflict(cartState)) return;
     one("small", form).textContent = "";
     const addressField = form.elements.shipping_address;
     const shippingAddress = addressField.value.trim();

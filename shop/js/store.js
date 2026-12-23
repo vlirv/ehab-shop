@@ -252,8 +252,8 @@ query.onkeydown = (e) => {
     );
 };
 function quantity(initial, max, change) {
-  const limit = Math.max(1, Number(max) || 1);
-  let n = Math.min(limit, Math.max(1, Number(initial) || 1));
+  const limit = Math.max(0, Number(max) || 0);
+  let n = change ? Number(initial) : Math.min(limit, Math.max(1, Number(initial) || 1));
   const output = el("output", "", n);
   output.setAttribute("aria-live", "polite");
   const minus = button("−", () => set(n - 1)),
@@ -274,7 +274,7 @@ function quantity(initial, max, change) {
     limits();
   }
   function limits() {
-    minus.disabled = n <= 1;
+    minus.disabled = n <= 1 || limit === 0;
     plus.disabled = n >= limit;
   }
   limits();
@@ -282,6 +282,9 @@ function quantity(initial, max, change) {
 }
 let cartState,
   writing = false;
+function hasStockConflict(cart) {
+  return cart.items.some((item) => Number(item.quantity) > Number(item.product.stock));
+}
 function renderBag(cart) {
   if (!cart || !Array.isArray(cart.items))
     throw new Error("The shop returned an invalid bag. Please retry.");
@@ -289,7 +292,7 @@ function renderBag(cart) {
   cartState = cart;
   document.dispatchEvent(new Event("bagchange"));
   const badge = one(".cart b");
-  badge.textContent = cart.items.reduce((sum, i) => sum + i.quantity, 0);
+  badge.textContent = cart.items.reduce((sum, i) => sum + Number(i.quantity), 0);
   badge.parentElement.setAttribute(
     "aria-label",
     "Shopping bag " + badge.textContent,
@@ -344,6 +347,12 @@ function renderBag(cart) {
           ),
         ),
       );
+      if (Number(i.quantity) > Number(p.stock)) {
+        const warning = Number(p.stock) > 0
+          ? "Only " + p.stock + " available. Reduce the quantity to continue."
+          : "Out of stock. Remove this item to continue.";
+        step.after(el("p", "", warning));
+      }
       container.append(row);
       move(
         row,
@@ -358,7 +367,9 @@ function renderBag(cart) {
     const total = el("strong");
     container.append(
       el("div", "line", "Subtotal", total),
-      link("Checkout →", "checkout.html", "btn"),
+      hasStockConflict(cart)
+        ? el("p", "", "Resolve stock issues before checkout.")
+        : link("Checkout →", "checkout.html", "btn"),
       link("View bag", "cart.html", "plain"),
       button(
         "Empty cart",
