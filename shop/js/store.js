@@ -430,11 +430,15 @@ function loadBag() {
   if (pendingBag) return pendingBag;
   all(".basket").forEach((n) => (n.textContent = "Loading…"));
   pendingBag = api("/cart")
-    .then(renderBag)
+    .then((cart) => {
+      renderBag(cart);
+      return true;
+    })
     .catch((e) => {
       all(".basket").forEach((n) =>
         n.replaceChildren(e.message, button("Retry", loadBag)),
       );
+      return false;
     })
     .finally(() => (pendingBag = null));
   return pendingBag;
@@ -452,7 +456,7 @@ function addButton(p, qty) {
       const src = add.closest(".tile,.details")?.querySelector("img");
       const start = src?.getBoundingClientRect();
       await busy(add, async () => {
-        await pendingBag;
+        if (!cartState && !(await loadBag())) return;
         if (
           !(await changeCart("/cart", "POST", {
             product_id: p.id,
