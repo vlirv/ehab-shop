@@ -30,7 +30,7 @@ protectedPage(async () => {
     const details = el("details", "", summary);
     for (const i of o.items || []) {
       const name = i.product_name ?? i.name ?? i.product?.name ?? "Product";
-      const unitPrice = Number(i.price ?? i.unit_price ?? i.product?.price);
+      const unitPrice = Number(i.price ?? i.unit_price ?? i.product?.price ?? 0);
       details.append(
         el(
           "p",

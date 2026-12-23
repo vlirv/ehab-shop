@@ -283,6 +283,8 @@ function quantity(initial, max, change) {
 let cartState,
   writing = false;
 function renderBag(cart) {
+  if (!cart || !Array.isArray(cart.items))
+    throw new Error("The shop returned an invalid bag. Please retry.");
   const before = cartState;
   cartState = cart;
   document.dispatchEvent(new Event("bagchange"));
