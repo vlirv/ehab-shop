@@ -52,16 +52,27 @@ function protectedPage(work) {
 }
 function accountForm(register) {
   const form = one("main form");
-  one(".toggle").onclick = (e) => {
+  const toggle = one(".toggle", form);
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.onclick = (e) => {
     const show = form.elements.password.type === "password";
     all("input[name^=password]", form).forEach(
       (input) => (input.type = show ? "text" : "password"),
     );
     e.currentTarget.textContent = show ? "Hide password" : "Show password";
+    e.currentTarget.setAttribute("aria-pressed", String(show));
   };
+  all("input", form).forEach((input) =>
+    input.addEventListener("input", () => {
+      const hint = document.getElementById(input.name + "-error");
+      if (hint) hint.textContent = "";
+      input.removeAttribute("aria-invalid");
+    }),
+  );
   form.onsubmit = (e) => {
     e.preventDefault();
     all("small", form).forEach((n) => (n.textContent = ""));
+    all("input", form).forEach((input) => input.removeAttribute("aria-invalid"));
     busy(one("button:not(.toggle)", form), async () => {
       const data = await api(register ? "/auth/register" : "/auth/login", {
         method: "POST",
@@ -78,8 +89,7 @@ function accountForm(register) {
       );
     });
   };
-}
-if (auth.token()) {
+}if (auth.token()) {
   for (const a of all(".account")) {
     a.textContent =
       "Hi, " +
