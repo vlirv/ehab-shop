@@ -376,6 +376,9 @@ function renderBag(cart) {
 async function changeCart(path, method, body, row, removed) {
   if (writing) return false;
   writing = true;
+  const controls = all(".basket button");
+  const disabled = controls.map((control) => control.disabled);
+  controls.forEach((control) => (control.disabled = true));
   try {
     const result = await api(path, { method, body: body || undefined });
     if (row) {
@@ -408,6 +411,7 @@ async function changeCart(path, method, body, row, removed) {
     notify(e.message);
     return false;
   } finally {
+    controls.forEach((control, index) => (control.disabled = disabled[index]));
     writing = false;
   }
 }
