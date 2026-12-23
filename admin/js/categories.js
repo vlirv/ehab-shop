@@ -7,15 +7,29 @@ if (requireAdmin() !== false) {
   async function loadCategories() {
     const categories = await api("/categories");
     rows.replaceChildren();
-    findEl("#empty").textContent = categories.length ? "" : "No categories yet. Add the first one above.";
+    findEl("#empty").textContent = categories.length
+      ? ""
+      : "No categories yet. Add the first one above.";
     for (const category of categories) {
       const buttons = element("div", "", "buttons");
-      const rename = action("Rename", () => edit(category, buttons.closest("tr")));
-      const remove = action("Delete", () => {
-        if (confirm("Delete " + category.name + "? Its products will remain without a category.")) {
-          save("/categories/" + category.id, "DELETE");
-        }
-      }, "danger");
+      const rename = action("Rename", () =>
+        edit(category, buttons.closest("tr")),
+      );
+      const remove = action(
+        "Delete",
+        () => {
+          if (
+            confirm(
+              "Delete " +
+                category.name +
+                "? Its products will remain without a category.",
+            )
+          ) {
+            save("/categories/" + category.id, "DELETE");
+          }
+        },
+        "danger",
+      );
       buttons.append(rename, remove);
       addRow(rows, [category.name, category.products_count, buttons]);
     }
@@ -30,7 +44,7 @@ if (requireAdmin() !== false) {
       return;
     }
     runTask(async () => {
-      await api(path, {method, body:input ? {name} : undefined});
+      await api(path, { method, body: input ? { name } : undefined });
       if (method === "POST") form.reset();
       try {
         await loadCategories();
@@ -59,14 +73,14 @@ if (requireAdmin() !== false) {
     };
     const update = () => save("/categories/" + category.id, "PUT", input);
     buttons.replaceChildren(action("Save", update), action("Cancel", cancel));
-    input.onkeydown = event => {
+    input.onkeydown = (event) => {
       if (event.key === "Enter") update();
       if (event.key === "Escape") cancel();
     };
     input.select();
   }
 
-  form.onsubmit = event => {
+  form.onsubmit = (event) => {
     event.preventDefault();
     save("/categories", "POST", form.elements.name);
   };

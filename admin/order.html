@@ -1,53 +1,68 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order details | Ehab Shop</title>
-  <link rel="stylesheet" href="css/admin.css">
-  <script defer src="../shared/js/config.js"></script>
-  <script defer src="../shared/js/api.js"></script>
-  <script defer src="../shared/js/ui.js"></script>
-  <script defer src="js/management.js"></script>
-  <script defer src="js/order.js"></script>
-</head>
-<body>
-<header><strong>Ehab<span>Shop</span></strong>
-<nav><a href="orders.html" aria-current="page">Orders</a> <a href="categories.html">Categories</a> <a href="customers.html">Customers</a></nav><button id="logout">Sign out</button>
-</header>
-<div class="wrap">
-  <small>GROUP 04 &nbsp; / &nbsp; ADMIN</small>
-  <h1>Order details</h1>
-  <div id="message" role="status"></div>
-  <main>
-    <a id="back" href="orders.html">← All orders</a>
-    <section hidden>
-    <div id="summary">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Order details · Ehab Shop</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="../shared/js/config.js"></script>
+    <script defer src="../shared/js/api.js"></script>
+    <script defer src="../shared/js/ui.js"></script>
+    <script defer src="../shared/js/motion.js"></script>
+    <script defer src="js/management.js"></script>
+    <script defer src="js/order.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../shop/index.html"
+        ><b class="logo"><i></i>Ehab Shop</b></a
+      ><button
+        class="icon theme"
+        type="button"
+        aria-label="Switch theme"
+        data-icon="theme"
+      ></button>
+      <nav>
+        <a href="index.html">Dashboard</a><a href="products.html">Products</a
+        ><a href="categories.html">Categories</a
+        ><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
+      </nav>
+      <button id="logout">Sign out</button>
+    </header>
+    <div class="wrap">
+      <small>GROUP 04 / ADMIN</small>
+      <h1>Order details</h1>
+      <div id="message" role="status"></div>
+      <main>
+        <a id="back" href="orders.html">← All orders</a>
+        <section hidden>
+          <div id="summary"></div>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Data table"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="empty"></p>
+          <h2 id="total"></h2>
+          <div id="actions"></div>
+          <div id="status-error" class="error" role="alert"></div>
+        </section>
+      </main>
     </div>
-    <div class="scroll" tabindex="0" role="region" aria-label="Data table">
-    <table>
-    <thead>
-    <tr>
-    <th scope="col">Product</th>
-    <th scope="col">Price</th>
-    <th scope="col">Quantity</th>
-    <th scope="col">Subtotal</th>
-    </tr>
-    </thead>
-    <tbody>
-    </tbody>
-    </table>
-    </div>
-    <p id="empty">
-    </p>
-    <h2 id="total">
-    </h2>
-    <div id="actions">
-    </div>
-    <div id="status-error" class="error" role="alert">
-    </div>
-    </section>
-  </main>
-</div>
-</body>
+  </body>
 </html>

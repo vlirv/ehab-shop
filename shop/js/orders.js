@@ -1,0 +1,38 @@
+// MODULE S4 · Owner: Wael
+protectedPage(async () => {
+  const orders = await api("/orders");
+  const historyBox = one("#history");
+  const placed = sessionStorage.getItem("placed");
+  if (placed) {
+    historyBox.append(
+      el("h3", "", "Thank you! Order #" + placed + " was placed."),
+    );
+    sessionStorage.removeItem("placed");
+  }
+  if (!orders.length)
+    historyBox.append(
+      link("No orders yet · Start shopping", "index.html#catalog"),
+    );
+  for (const o of orders.sort((a, b) => b.id - a.id)) {
+    const summary = el(
+      "summary",
+      "",
+      "#" + o.id + " · " + formatDate(o.created_at) + " · " + money(o.total),
+      el("span", "badge", o.status),
+    );
+    const details = el("details", "", summary);
+    for (const i of o.items)
+      details.append(
+        el(
+          "p",
+          "",
+          i.quantity +
+            " × " +
+            i.product_name +
+            " · " +
+            money(i.price * i.quantity),
+        ),
+      );
+    historyBox.append(details);
+  }
+});

@@ -11,7 +11,7 @@ if (requireAdmin() !== false) {
 
   function load(page) {
     runTask(async () => {
-      const query = new URLSearchParams({page});
+      const query = new URLSearchParams({ page });
       if (filter.value) query.set("status", filter.value);
       let result;
       try {
@@ -22,18 +22,32 @@ if (requireAdmin() !== false) {
       }
       selected = filter.value;
       current = Number(result.current_page);
-      history.replaceState(null, "", "?" + query);
+      if (location.protocol !== "file:")
+        history.replaceState(null, "", "?" + query);
       const rows = findEl("tbody");
       rows.replaceChildren();
       for (const order of result.data) {
         const link = element("a", "#" + (order.order_number ?? order.id));
-        link.href = "order.html?id=" + encodeURIComponent(order.id) + "&" + query;
-        const count = order.items?.reduce((sum, item) => sum + Number(item.quantity), 0);
-        addRow(rows, [link, order.user?.name, formatDate(order.created_at),
-          count ?? order.items_count, formatPrice(order.total), badge(order.status)]);
+        link.href =
+          "order.html?id=" + encodeURIComponent(order.id) + "&" + query;
+        const count = order.items?.reduce(
+          (sum, item) => sum + Number(item.quantity),
+          0,
+        );
+        addRow(rows, [
+          link,
+          order.user?.name,
+          formatDate(order.created_at),
+          count ?? order.items_count,
+          money(order.total),
+          badge(order.status),
+        ]);
       }
-      findEl("#empty").textContent = result.data.length ? "" : "No orders match this view.";
-      findEl("#page").textContent = "Page " + current + " of " + result.last_page;
+      findEl("#empty").textContent = result.data.length
+        ? ""
+        : "No orders match this view.";
+      findEl("#page").textContent =
+        "Page " + current + " of " + result.last_page;
       previous.disabled = current <= 1;
       next.disabled = current >= result.last_page;
     });

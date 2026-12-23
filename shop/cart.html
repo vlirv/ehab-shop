@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Your bag · Ehab Shop</title>
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="css/shop.css" />
+    <script defer src="../shared/js/config.js"></script>
+    <script defer src="../shared/js/api.js"></script>
+    <script defer src="../shared/js/ui.js"></script>
+    <script defer src="../shared/js/motion.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/cart.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a href="index.html"
+        ><b class="logo"><i></i>Ehab Shop</b></a
+      >
+      <nav>
+        <a href="index.html#catalog">Shop</a
+        ><a href="index.html#story">Spotlight</a
+        ><a href="orders.html">My orders</a>
+      </nav>
+      <div class="tools">
+        <button
+          class="icon search"
+          type="button"
+          aria-label="Search products"
+          data-icon="search"
+        ></button
+        ><button
+          class="icon theme"
+          type="button"
+          aria-label="Switch theme"
+          data-icon="theme"
+        ></button
+        ><button
+          class="icon heart"
+          type="button"
+          aria-label="Saved products"
+          data-icon="heart"
+        ></button
+        ><a class="account" href="login.html">Log in</a
+        ><button class="cart" aria-label="Shopping bag 0">
+          <span data-icon="bag"></span><b>0</b></button
+        ><button
+          class="icon menu"
+          type="button"
+          aria-label="Menu"
+          data-icon="menu"
+        ></button>
+      </div>
+    </header>
+    <dialog id="mobile" aria-label="Navigation">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close menu"
+        data-icon="close"
+      ></button
+      ><a href="index.html#catalog">Shop</a
+      ><a href="index.html#story">Spotlight</a
+      ><a href="orders.html">My orders</a
+      ><a href="login.html" class="account">Log in</a
+      ><button
+        class="icon theme"
+        type="button"
+        aria-label="Switch theme"
+        data-icon="theme"
+      ></button>
+    </dialog>
+    <dialog id="finder" aria-label="Search products">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close search"
+        data-icon="close"
+      ></button
+      ><label
+        >Search products<input
+          autofocus
+          type="search"
+          placeholder="Search by product name"
+      /></label>
+      <div></div>
+    </dialog>
+    <dialog id="quick" aria-label="Quick view">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close product"
+        data-icon="close"
+      ></button>
+      <div></div>
+    </dialog>
+    <dialog id="bag" aria-label="Shopping bag">
+      <button
+        class="icon close"
+        type="button"
+        aria-label="Close bag"
+        data-icon="close"
+      ></button>
+      <h2>Your bag</h2>
+      <div class="basket"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <main>
+      <div id="status" role="status"></div>
+      <h1>Your bag</h1>
+      <div class="basket"></div>
+    </main>
+    <footer>
+      <div>
+        <a href="index.html#catalog">Shop</a
+        ><a href="index.html#story">Spotlight</a
+        ><a href="orders.html">My orders</a
+        ><a href="../admin/login.html">Admin</a><a href="#top">Back to top ↑</a>
+      </div>
+      <b class="logo"><i></i>Ehab Shop</b
+      ><small
+        >© 2026 Ehab Shop · Product illustrations are indicative. Check model
+        details before purchase.</small
+      >
+    </footer>
+  </body>
+</html>
