@@ -83,7 +83,8 @@ function accountForm(register) {
       if (hint) hint.textContent = "Passwords do not match.";
       confirmation.focus();
       return;
-    }    busy(one("button:not(.toggle)", form), async () => {
+    }
+    busy(one("button:not(.toggle)", form), async () => {
       const data = await api(register ? "/auth/register" : "/auth/login", {
         method: "POST",
         body: Object.fromEntries(new FormData(form)),

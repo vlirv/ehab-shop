@@ -41,7 +41,8 @@ function fieldErrors(error) {
     if (hint) hint.textContent = [value].flat().join(" ");
     field?.setAttribute("aria-invalid", "true");
   }
-}// Local artwork is illustrative. An uploaded product photo always wins.
+}
+// Local artwork is illustrative. An uploaded product photo always wins.
 const illustrations = [
   /watch|smart band/i,
   /controller/i,
