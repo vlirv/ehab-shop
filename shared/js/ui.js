@@ -37,10 +37,11 @@ const money = (value) => formatPrice(value).replace(/\.00$/, "") + " LYD";
 function fieldErrors(error) {
   for (const [name, value] of Object.entries(error.errors || {})) {
     const hint = document.getElementById(name + "-error");
+    const field = hint?.form?.elements.namedItem(name);
     if (hint) hint.textContent = [value].flat().join(" ");
+    field?.setAttribute("aria-invalid", "true");
   }
-}
-// Local artwork is illustrative. An uploaded product photo always wins.
+}// Local artwork is illustrative. An uploaded product photo always wins.
 const illustrations = [
   /watch|smart band/i,
   /controller/i,
