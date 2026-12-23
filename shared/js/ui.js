@@ -37,7 +37,9 @@ const money = (value) => formatPrice(value).replace(/\.00$/, "") + " LYD";
 function fieldErrors(error) {
   for (const [name, value] of Object.entries(error.errors || {})) {
     const hint = document.getElementById(name + "-error");
+    const field = hint?.closest("form")?.elements.namedItem(name);
     if (hint) hint.textContent = [value].flat().join(" ");
+    field?.setAttribute("aria-invalid", "true");
   }
 }
 // Local artwork is illustrative. An uploaded product photo always wins.
@@ -75,10 +77,20 @@ function picture(p) {
           : "item" + index + ".webp");
     img.classList.toggle("paper", index >= 0);
   }
-  if (/^https?:\/\//i.test(p.image_url)) {
+  let source;
+  try {
+    if (typeof p.image_url === "string" && p.image_url.trim()) {
+      const candidate = new URL(p.image_url, location.href);
+      if (candidate.protocol === "https:" || candidate.protocol === "http:")
+        source = candidate.href;
+    }
+  } catch {
+    // Keep the local illustration when the API image URL is malformed.
+  }
+  if (source) {
     img.alt = p.name;
     img.onerror = fallback;
-    img.src = p.image_url;
+    img.src = source;
   } else fallback();
   return img;
 }

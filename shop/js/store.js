@@ -52,16 +52,38 @@ function protectedPage(work) {
 }
 function accountForm(register) {
   const form = one("main form");
-  one(".toggle").onclick = (e) => {
+  const toggle = one(".toggle", form);
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.onclick = (e) => {
     const show = form.elements.password.type === "password";
     all("input[name^=password]", form).forEach(
       (input) => (input.type = show ? "text" : "password"),
     );
     e.currentTarget.textContent = show ? "Hide password" : "Show password";
+    e.currentTarget.setAttribute("aria-pressed", String(show));
   };
+  all("input", form).forEach((input) =>
+    input.addEventListener("input", () => {
+      const hint = document.getElementById(input.name + "-error");
+      if (hint) hint.textContent = "";
+      input.removeAttribute("aria-invalid");
+    }),
+  );
   form.onsubmit = (e) => {
     e.preventDefault();
     all("small", form).forEach((n) => (n.textContent = ""));
+    all("input", form).forEach((input) => input.removeAttribute("aria-invalid"));
+    if (
+      register &&
+      form.elements.password.value !== form.elements.password_confirmation.value
+    ) {
+      const confirmation = form.elements.password_confirmation;
+      const hint = document.getElementById("password_confirmation-error");
+      confirmation.setAttribute("aria-invalid", "true");
+      if (hint) hint.textContent = "Passwords do not match.";
+      confirmation.focus();
+      return;
+    }
     busy(one("button:not(.toggle)", form), async () => {
       const data = await api(register ? "/auth/register" : "/auth/login", {
         method: "POST",

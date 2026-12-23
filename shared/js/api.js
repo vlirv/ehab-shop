@@ -50,8 +50,10 @@ async function api(path, { method = "GET", body } = {}) {
       new Error(
         error?.message ||
           {
-            403: "Administrator access required.",
+            401: "Email or password is incorrect.",
+            403: "You do not have permission to do that.",
             404: "Record not found.",
+            422: "Please check the highlighted fields and try again.",
           }[response.status] ||
           "Request failed. Please try again.",
       ),
