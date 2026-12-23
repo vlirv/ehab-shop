@@ -252,13 +252,17 @@ query.onkeydown = (e) => {
     );
 };
 function quantity(initial, max, change) {
-  let n = initial;
+  const limit = Math.max(1, Number(max) || 1);
+  let n = Math.min(limit, Math.max(1, Number(initial) || 1));
   const output = el("output", "", n);
+  output.setAttribute("aria-live", "polite");
   const minus = button("−", () => set(n - 1)),
     plus = button("+", () => set(n + 1));
   minus.setAttribute("aria-label", "Decrease quantity");
   plus.setAttribute("aria-label", "Increase quantity");
   function set(value) {
+    value = Math.min(limit, Math.max(1, Number(value) || 1));
+    if (value === n) return;
     if (change) return change(value);
     n = value;
     output.textContent = n;
@@ -271,7 +275,7 @@ function quantity(initial, max, change) {
   }
   function limits() {
     minus.disabled = n <= 1;
-    plus.disabled = n >= max;
+    plus.disabled = n >= limit;
   }
   limits();
   return el("div", "qty", minus, output, plus);
