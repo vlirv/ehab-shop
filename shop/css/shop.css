@@ -740,6 +740,20 @@ label small {
 #history {
   margin-top: 32px;
 }
+#history summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#history details > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+#history .badge {
+  white-space: nowrap;
+}
 @media (max-width: 1024px) {
   #grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

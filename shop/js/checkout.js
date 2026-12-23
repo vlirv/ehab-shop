@@ -21,18 +21,33 @@ protectedPage(async () => {
   }
   summarize(cart);
   document.addEventListener("bagchange", () => summarize(cartState));
+  let submitting = false;
   form.onsubmit = (e) => {
     e.preventDefault();
+    if (submitting) return;
     one("small", form).textContent = "";
+    const addressField = form.elements.shipping_address;
+    const shippingAddress = addressField.value.trim();
+    if (shippingAddress.length < 5) {
+      one("small", form).textContent = "Enter a shipping address of at least 5 characters.";
+      addressField.focus();
+      return;
+    }
+    submitting = true;
     busy(one("button", form), async () => {
       if (writing) throw new Error("Wait for your bag to finish updating.");
       const order = await api("/orders", {
         method: "POST",
-        body: { shipping_address: one("textarea").value.trim() },
+        body: { shipping_address: shippingAddress },
       });
       form.hidden = true;
       sessionStorage.setItem("placed", order.id);
+      try {
+        renderBag(await api("/cart"));
+      } catch {
+        // Keep the confirmed order flow moving if the follow-up cart read fails.
+      }
       location.replace("orders.html");
-    });
+    }).finally(() => (submitting = false));
   };
 });

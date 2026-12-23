@@ -13,26 +13,36 @@ protectedPage(async () => {
     historyBox.append(
       link("No orders yet · Start shopping", "index.html#catalog"),
     );
-  for (const o of orders.sort((a, b) => b.id - a.id)) {
+  const newestFirst = [...orders].sort((a, b) => {
+    const byDate = (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0);
+    return byDate || Number(b.id) - Number(a.id);
+  });
+  for (const o of newestFirst) {
+    const status = String(o.status || "unknown");
+    const badge = el("span", "badge " + status, status);
+    badge.setAttribute("aria-label", "Order status: " + status);
     const summary = el(
       "summary",
       "",
       "#" + o.id + " · " + formatDate(o.created_at) + " · " + money(o.total),
-      el("span", "badge", o.status),
+      badge,
     );
     const details = el("details", "", summary);
-    for (const i of o.items)
+    for (const i of o.items || []) {
+      const name = i.product_name ?? i.name ?? i.product?.name ?? "Product";
+      const unitPrice = Number(i.price ?? i.unit_price ?? i.product?.price ?? 0);
       details.append(
         el(
           "p",
           "",
           i.quantity +
             " × " +
-            i.product_name +
+            name +
             " · " +
-            money(i.price * i.quantity),
+            money(unitPrice * Number(i.quantity)),
         ),
       );
+    }
     historyBox.append(details);
   }
 });

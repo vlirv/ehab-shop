@@ -252,13 +252,17 @@ query.onkeydown = (e) => {
     );
 };
 function quantity(initial, max, change) {
-  let n = initial;
+  const limit = Math.max(1, Number(max) || 1);
+  let n = Math.min(limit, Math.max(1, Number(initial) || 1));
   const output = el("output", "", n);
+  output.setAttribute("aria-live", "polite");
   const minus = button("−", () => set(n - 1)),
     plus = button("+", () => set(n + 1));
   minus.setAttribute("aria-label", "Decrease quantity");
   plus.setAttribute("aria-label", "Increase quantity");
   function set(value) {
+    value = Math.min(limit, Math.max(1, Number(value) || 1));
+    if (value === n) return;
     if (change) return change(value);
     n = value;
     output.textContent = n;
@@ -271,7 +275,7 @@ function quantity(initial, max, change) {
   }
   function limits() {
     minus.disabled = n <= 1;
-    plus.disabled = n >= max;
+    plus.disabled = n >= limit;
   }
   limits();
   return el("div", "qty", minus, output, plus);
@@ -279,6 +283,8 @@ function quantity(initial, max, change) {
 let cartState,
   writing = false;
 function renderBag(cart) {
+  if (!cart || !Array.isArray(cart.items))
+    throw new Error("The shop returned an invalid bag. Please retry.");
   const before = cartState;
   cartState = cart;
   document.dispatchEvent(new Event("bagchange"));
@@ -372,6 +378,9 @@ function renderBag(cart) {
 async function changeCart(path, method, body, row, removed) {
   if (writing) return false;
   writing = true;
+  const controls = all(".basket button");
+  const disabled = controls.map((control) => control.disabled);
+  controls.forEach((control) => (control.disabled = true));
   try {
     const result = await api(path, { method, body: body || undefined });
     if (row) {
@@ -391,7 +400,8 @@ async function changeCart(path, method, body, row, removed) {
         360,
       )?.finished;
     }
-    renderBag(result);
+    const updated = Array.isArray(result?.items) ? result : await api("/cart");
+    renderBag(updated);
     if (removed)
       notify("Removed from bag", () =>
         changeCart("/cart", "POST", {
@@ -404,6 +414,7 @@ async function changeCart(path, method, body, row, removed) {
     notify(e.message);
     return false;
   } finally {
+    controls.forEach((control, index) => (control.disabled = disabled[index]));
     writing = false;
   }
 }
@@ -421,11 +432,15 @@ function loadBag() {
   if (pendingBag) return pendingBag;
   all(".basket").forEach((n) => (n.textContent = "Loading…"));
   pendingBag = api("/cart")
-    .then(renderBag)
+    .then((cart) => {
+      renderBag(cart);
+      return true;
+    })
     .catch((e) => {
       all(".basket").forEach((n) =>
         n.replaceChildren(e.message, button("Retry", loadBag)),
       );
+      return false;
     })
     .finally(() => (pendingBag = null));
   return pendingBag;
@@ -443,7 +458,7 @@ function addButton(p, qty) {
       const src = add.closest(".tile,.details")?.querySelector("img");
       const start = src?.getBoundingClientRect();
       await busy(add, async () => {
-        await pendingBag;
+        if (!cartState && !(await loadBag())) return;
         if (
           !(await changeCart("/cart", "POST", {
             product_id: p.id,
