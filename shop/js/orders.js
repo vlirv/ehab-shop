@@ -18,11 +18,14 @@ protectedPage(async () => {
     return byDate || Number(b.id) - Number(a.id);
   });
   for (const o of newestFirst) {
+    const status = String(o.status || "unknown");
+    const badge = el("span", "badge " + status, status);
+    badge.setAttribute("aria-label", "Order status: " + status);
     const summary = el(
       "summary",
       "",
       "#" + o.id + " · " + formatDate(o.created_at) + " · " + money(o.total),
-      el("span", "badge", o.status),
+      badge,
     );
     const details = el("details", "", summary);
     for (const i of o.items || []) {
