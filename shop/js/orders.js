@@ -25,18 +25,21 @@ protectedPage(async () => {
       el("span", "badge", o.status),
     );
     const details = el("details", "", summary);
-    for (const i of o.items)
+    for (const i of o.items || []) {
+      const name = i.product_name ?? i.name ?? i.product?.name ?? "Product";
+      const unitPrice = Number(i.price ?? i.unit_price ?? i.product?.price);
       details.append(
         el(
           "p",
           "",
           i.quantity +
             " × " +
-            i.product_name +
+            name +
             " · " +
-            money(i.price * i.quantity),
+            money(unitPrice * Number(i.quantity)),
         ),
       );
+    }
     historyBox.append(details);
   }
 });
