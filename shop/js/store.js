@@ -398,7 +398,8 @@ async function changeCart(path, method, body, row, removed) {
         360,
       )?.finished;
     }
-    renderBag(result);
+    const updated = Array.isArray(result?.items) ? result : await api("/cart");
+    renderBag(updated);
     if (removed)
       notify("Removed from bag", () =>
         changeCart("/cart", "POST", {
