@@ -42,6 +42,11 @@ protectedPage(async () => {
       });
       form.hidden = true;
       sessionStorage.setItem("placed", order.id);
+      try {
+        renderBag(await api("/cart"));
+      } catch {
+        // Keep the confirmed order flow moving if the follow-up cart read fails.
+      }
       location.replace("orders.html");
     }).finally(() => (submitting = false));
   };
