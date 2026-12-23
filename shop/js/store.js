@@ -73,7 +73,17 @@ function accountForm(register) {
     e.preventDefault();
     all("small", form).forEach((n) => (n.textContent = ""));
     all("input", form).forEach((input) => input.removeAttribute("aria-invalid"));
-    busy(one("button:not(.toggle)", form), async () => {
+    if (
+      register &&
+      form.elements.password.value !== form.elements.password_confirmation.value
+    ) {
+      const confirmation = form.elements.password_confirmation;
+      const hint = document.getElementById("password_confirmation-error");
+      confirmation.setAttribute("aria-invalid", "true");
+      if (hint) hint.textContent = "Passwords do not match.";
+      confirmation.focus();
+      return;
+    }    busy(one("button:not(.toggle)", form), async () => {
       const data = await api(register ? "/auth/register" : "/auth/login", {
         method: "POST",
         body: Object.fromEntries(new FormData(form)),
@@ -89,7 +99,8 @@ function accountForm(register) {
       );
     });
   };
-}if (auth.token()) {
+}
+if (auth.token()) {
   for (const a of all(".account")) {
     a.textContent =
       "Hi, " +
