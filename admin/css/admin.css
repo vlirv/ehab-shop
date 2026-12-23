@@ -1,0 +1,45 @@
+* {box-sizing:border-box}
+body {margin:0; background:#f4f6fa; color:#172640; font:16px/1.5 system-ui,sans-serif}
+header,nav,footer,form,#actions,.buttons {display:flex; align-items:center; flex-wrap:wrap; gap:12px}
+header {background:#142542; color:white; padding:16px 5%; justify-content:space-between}
+strong {font-size:23px; letter-spacing:-1px}
+strong span {color:#77e0c8}
+nav a {color:#d5e3fc; text-decoration:none; padding:8px 4px}
+nav a[aria-current],nav a:hover {color:white; box-shadow:0 3px #77e0c8}
+a {color:#2356ba; font-weight:600}
+.wrap {width:min(1100px,94%); margin:5vh auto}
+small {font-weight:700; color:#456184; letter-spacing:2px}
+h1 {margin:6px 0 20px; font-size:clamp(30px,5vw,44px); letter-spacing:-1.5px}
+main {background:white; padding:clamp(14px,3vw,32px); border:1px solid #dce3ed; border-radius:18px}
+main[inert] {opacity:.6}
+form {align-items:end}
+.login {display:grid; max-width:400px; margin:auto}
+label {display:grid; gap:6px; font-weight:600; max-width:100%; width:300px}
+input,select,button {font:inherit; color:inherit; border:1px solid #adbbce; border-radius:8px; padding:10px 14px; min-width:0; max-width:100%; background:white}
+button {background:#2055b8; color:white; cursor:pointer; border-color:transparent; font-weight:600}
+.secondary,#logout {background:#eaf0fc; color:#244689}
+.danger,.cancelled {color:#a3233e; background:#ffe6eb}
+button:hover {filter:brightness(.92)}
+button:disabled {opacity:.5; cursor:default}
+:focus-visible {outline:3px solid #de8111; outline-offset:2px}
+.scroll {overflow:auto; margin-top:24px}
+table {border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums}
+th,td {padding:15px 12px; border-bottom:1px solid #e5eaf2; min-width:95px; overflow-wrap:anywhere}
+th {background:#f3f6fb; font-size:14px; color:#475e7b}
+td:first-child {font-weight:600; min-width:155px}
+td:last-child {min-width:135px}
+.badge {display:inline-block; padding:4px 12px; border-radius:20px; font-size:14px; font-weight:600; text-transform:capitalize}
+.pending {background:#fff0ca; color:#80520b}
+.shipped {background:#eae5ff; color:#5938a3}
+.paid {background:#e0efff; color:#215598}
+.delivered {background:#d9f6ea; color:#00624b}
+footer {justify-content:center}
+#message:not(:empty),.error:not(:empty) {padding:10px 0}
+.error {color:#a3233e}
+#summary {overflow-wrap:anywhere; white-space:pre-line}
+@media(max-width:600px){
+ nav {order:3; width:100%; justify-content:space-between; gap:4px}
+ footer {gap:6px; font-size:14px}
+ button {padding:10px}
+ .wrap {margin-top:24px}
+}

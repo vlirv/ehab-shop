@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers | Ehab Shop</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="../shared/js/config.js"></script>
+  <script defer src="../shared/js/api.js"></script>
+  <script defer src="../shared/js/ui.js"></script>
+  <script defer src="js/management.js"></script>
+  <script defer src="js/customers.js"></script>
+</head>
+<body>
+<header><strong>Ehab<span>Shop</span></strong>
+<nav><a href="orders.html">Orders</a> <a href="categories.html">Categories</a> <a href="customers.html" aria-current="page">Customers</a></nav><button id="logout">Sign out</button>
+</header>
+<div class="wrap">
+  <small>GROUP 04 &nbsp; / &nbsp; ADMIN</small>
+  <h1>Customers</h1>
+  <div id="message" role="status"></div>
+  <main>
+    <label>Search by name<input type="search" placeholder="Customer name">
+    </label>
+    <div class="scroll" tabindex="0" role="region" aria-label="Data table">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Customer</th>
+    <th scope="col">Email</th>
+    <th scope="col">Orders</th>
+    <th scope="col">Joined</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+    </table>
+    </div>
+    <p id="empty">
+    </p>
+  </main>
+</div>
+</body>
+</html>

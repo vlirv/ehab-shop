@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories | Ehab Shop</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="../shared/js/config.js"></script>
+  <script defer src="../shared/js/api.js"></script>
+  <script defer src="../shared/js/ui.js"></script>
+  <script defer src="js/management.js"></script>
+  <script defer src="js/categories.js"></script>
+</head>
+<body>
+<header><strong>Ehab<span>Shop</span></strong>
+<nav><a href="orders.html">Orders</a> <a href="categories.html" aria-current="page">Categories</a> <a href="customers.html">Customers</a></nav><button id="logout">Sign out</button>
+</header>
+<div class="wrap">
+  <small>GROUP 04 &nbsp; / &nbsp; ADMIN</small>
+  <h1>Categories</h1>
+  <div id="message" role="status"></div>
+  <main>
+    <form id="create">
+    <label>Category name<input required name="name" placeholder="New category" aria-describedby="name-error">
+    </label>
+    <button>Add category</button>
+    </form>
+    <div id="name-error" class="error" role="alert">
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Data table">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Category</th>
+    <th scope="col">Products</th>
+    <th scope="col">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+    </table>
+    </div>
+    <p id="empty">
+    </p>
+  </main>
+</div>
+</body>
+</html>
