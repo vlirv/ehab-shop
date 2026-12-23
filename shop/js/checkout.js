@@ -21,8 +21,10 @@ protectedPage(async () => {
   }
   summarize(cart);
   document.addEventListener("bagchange", () => summarize(cartState));
+  let submitting = false;
   form.onsubmit = (e) => {
     e.preventDefault();
+    if (submitting) return;
     one("small", form).textContent = "";
     const addressField = form.elements.shipping_address;
     const shippingAddress = addressField.value.trim();
@@ -31,6 +33,7 @@ protectedPage(async () => {
       addressField.focus();
       return;
     }
+    submitting = true;
     busy(one("button", form), async () => {
       if (writing) throw new Error("Wait for your bag to finish updating.");
       const order = await api("/orders", {
@@ -40,6 +43,6 @@ protectedPage(async () => {
       form.hidden = true;
       sessionStorage.setItem("placed", order.id);
       location.replace("orders.html");
-    });
+    }).finally(() => (submitting = false));
   };
 });
