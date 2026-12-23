@@ -13,7 +13,11 @@ protectedPage(async () => {
     historyBox.append(
       link("No orders yet · Start shopping", "index.html#catalog"),
     );
-  for (const o of orders.sort((a, b) => b.id - a.id)) {
+  const newestFirst = [...orders].sort((a, b) => {
+    const byDate = (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0);
+    return byDate || Number(b.id) - Number(a.id);
+  });
+  for (const o of newestFirst) {
     const summary = el(
       "summary",
       "",
