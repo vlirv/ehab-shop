@@ -2,7 +2,9 @@
 document.querySelector("form").onsubmit = async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
+  all("form small").forEach((n) => (n.textContent = ""));
   await runTask(async () => {
+    message("Signing in…");
     const result = await api("/auth/login", {
       method: "POST",
       body: Object.fromEntries(new FormData(form)),

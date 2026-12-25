@@ -1,59 +1,64 @@
 // MODULE A4 · Owner: Mouen
-if (requireAdmin() !== false) {
-  const filter = findEl("select");
-  const previous = findEl("#previous");
-  const next = findEl("#next");
-  const params = new URLSearchParams(location.search);
-  filter.value = params.get("status") || "";
-  let current = 1;
-  let selected = "";
-  previous.disabled = next.disabled = true;
-
-  function load(page) {
-    runTask(async () => {
-      const query = new URLSearchParams({ page });
-      if (filter.value) query.set("status", filter.value);
-      let result;
-      try {
-        result = await api("/admin/orders?" + query);
-      } catch (error) {
-        filter.value = selected;
-        throw error;
-      }
-      selected = filter.value;
-      current = Number(result.current_page);
+if (requireAdmin())
+  start(async () => {
+    const list = await orders();
+    const status = select(
+      "Status",
+      [["", "All statuses"], ...states],
+      query.get("status") || "",
+    );
+    const search = input(
+        "Order ID or customer",
+        "search",
+        query.get("q") || "",
+      ),
+      from = input("From", "date", query.get("from") || ""),
+      until = input("Through", "date", query.get("until") || "");
+    const filters = div(
+      "filters",
+      search,
+      status,
+      labeled("From", from),
+      labeled("Through", until),
+    );
+    const box = div("");
+    let filtered;
+    const show = pager(box, (rows) =>
+      table(
+        ["Order", "Customer", "Email", "Date", "Items", "Total", "Status", ""],
+        rows.map((o) => [
+          link("#" + o.id, orderURL(o) + "&" + query),
+          o.user?.name,
+          o.user?.email,
+          formatDate(o.created_at),
+          sum(o.items, (i) => i.quantity),
+          money(o.total),
+          badge(o.status),
+          link("Manage", orderURL(o) + "&" + query, "btn soft"),
+        ]),
+      ),
+    );
+    function draw(reset = true) {
+      for (const [k, v] of Object.entries({
+        status: status.value,
+        q: search.value,
+        from: from.value,
+        until: until.value,
+      }))
+        query.set(k, v);
       if (location.protocol !== "file:")
         history.replaceState(null, "", "?" + query);
-      const rows = findEl("tbody");
-      rows.replaceChildren();
-      for (const order of result.data) {
-        const link = element("a", "#" + (order.order_number ?? order.id));
-        link.href =
-          "order.html?id=" + encodeURIComponent(order.id) + "&" + query;
-        const count = order.items?.reduce(
-          (sum, item) => sum + Number(item.quantity),
-          0,
-        );
-        addRow(rows, [
-          link,
-          order.user?.name,
-          formatDate(order.created_at),
-          count ?? order.items_count,
-          money(order.total),
-          badge(order.status),
-        ]);
-      }
-      findEl("#empty").textContent = result.data.length
-        ? ""
-        : "No orders match this view.";
-      findEl("#page").textContent =
-        "Page " + current + " of " + result.last_page;
-      previous.disabled = current <= 1;
-      next.disabled = current >= result.last_page;
-    });
-  }
-  filter.onchange = () => load(1);
-  previous.onclick = () => load(current - 1);
-  next.onclick = () => load(current + 1);
-  load(Math.max(1, parseInt(params.get("page"), 10) || 1));
-}
+      filtered = list.filter(
+        (o) =>
+          (!status.value || status.value === o.status) &&
+          includes(search.value, "#" + o.id, o.user?.name, o.user?.email) &&
+          (!from.value || o.created_at.slice(0, 10) >= from.value) &&
+          (!until.value || o.created_at.slice(0, 10) <= until.value),
+      );
+      show(filtered, reset);
+    }
+    filters.oninput = () => draw();
+    actions.append(btn("Export CSV", () => orderCSV(filtered)));
+    main.replaceChildren(div("panel stack", filters, box));
+    draw(false);
+  });

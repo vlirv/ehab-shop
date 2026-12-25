@@ -14,61 +14,45 @@
     <script defer src="js/management.js"></script>
     <script defer src="js/orders.js"></script>
   </head>
-  <body>
-    <header>
-      <a href="../shop/index.html"
-        ><b class="logo"><i></i>Ehab Shop</b></a
-      ><button
-        class="icon theme"
-        type="button"
-        aria-label="Switch theme"
-        data-icon="theme"
-      ></button>
-      <nav>
-        <a href="index.html">Dashboard</a><a href="products.html">Products</a
-        ><a href="categories.html">Categories</a
-        ><a href="customers.html">Customers</a
-        ><a href="orders.html" aria-current="page">Orders</a>
-      </nav>
-      <button id="logout">Sign out</button>
-    </header>
-    <div class="wrap">
-      <small>GROUP 04 / ADMIN</small>
-      <h1>Orders</h1>
-      <div id="message" role="status"></div>
-      <main>
-        <label
-          >Order status<select>
-            <option value="">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="paid">Paid</option>
-            <option value="shipped">Shipped</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
-          </select>
-        </label>
-        <div class="scroll" tabindex="0" role="region" aria-label="Data table">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Order</th>
-                <th scope="col">Customer</th>
-                <th scope="col">Date</th>
-                <th scope="col">Items</th>
-                <th scope="col">Total</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+  <body data-page="orders">
+    <aside id="sidebar" aria-label="Admin navigation"></aside>
+    <div class="workspace">
+      <header>
+        <button
+          id="collapse"
+          aria-label="Toggle navigation"
+          class="icon"
+          data-icon="menu"
+        ></button>
+        <div class="crumb">Admin / <b>Orders</b></div>
+        <button id="find" aria-label="Search store">
+          <span data-icon="search"></span><span>Search store</span
+          ><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme icon" aria-label="Toggle theme"></button>
+        <button id="bell" aria-label="Notifications" class="icon"></button>
+        <a id="avatar" href="settings.html" aria-label="Admin profile">A</a>
+      </header>
+      <div class="wrap">
+        <div class="line heading">
+          <h1>Orders</h1>
+          <div id="actions" class="actions"></div>
         </div>
-        <p id="empty"></p>
-        <footer>
-          <button id="previous">Previous</button>
-          <span id="page"> </span>
-          <button id="next">Next</button>
-        </footer>
-      </main>
+        <div id="message" role="status"></div>
+        <main aria-label="Orders"><div class="skeleton">Loading…</div></main>
+      </div>
     </div>
+    <dialog id="drawer" aria-labelledby="dialogTitle">
+      <div class="line">
+        <h2 id="dialogTitle"></h2>
+        <button
+          class="close icon"
+          aria-label="Close"
+          data-icon="close"
+        ></button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
   </body>
 </html>

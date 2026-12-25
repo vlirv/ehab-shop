@@ -1,4 +1,8 @@
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const reduced =
+  location.pathname.includes("/admin/") &&
+  localStorage.getItem("ehab-admin-motion") === "reduce"
+    ? { matches: true }
+    : matchMedia("(prefers-reduced-motion: reduce)");
 const precise = matchMedia("(hover:hover) and (pointer:fine)");
 const easing = "cubic-bezier(.16,1,.3,1)";
 function move(node, frames, duration = 420, delay = 0) {

@@ -14,47 +14,45 @@
     <script defer src="js/management.js"></script>
     <script defer src="js/customers.js"></script>
   </head>
-  <body>
-    <header>
-      <a href="../shop/index.html"
-        ><b class="logo"><i></i>Ehab Shop</b></a
-      ><button
-        class="icon theme"
-        type="button"
-        aria-label="Switch theme"
-        data-icon="theme"
-      ></button>
-      <nav>
-        <a href="index.html">Dashboard</a><a href="products.html">Products</a
-        ><a href="categories.html">Categories</a
-        ><a href="customers.html" aria-current="page">Customers</a
-        ><a href="orders.html">Orders</a>
-      </nav>
-      <button id="logout">Sign out</button>
-    </header>
-    <div class="wrap">
-      <small>GROUP 04 / ADMIN</small>
-      <h1>Customers</h1>
-      <div id="message" role="status"></div>
-      <main>
-        <label
-          >Search by name<input type="search" placeholder="Customer name" />
-        </label>
-        <div class="scroll" tabindex="0" role="region" aria-label="Data table">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Customer</th>
-                <th scope="col">Email</th>
-                <th scope="col">Orders</th>
-                <th scope="col">Joined</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+  <body data-page="customers">
+    <aside id="sidebar" aria-label="Admin navigation"></aside>
+    <div class="workspace">
+      <header>
+        <button
+          id="collapse"
+          aria-label="Toggle navigation"
+          class="icon"
+          data-icon="menu"
+        ></button>
+        <div class="crumb">Admin / <b>Customers</b></div>
+        <button id="find" aria-label="Search store">
+          <span data-icon="search"></span><span>Search store</span
+          ><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme icon" aria-label="Toggle theme"></button>
+        <button id="bell" aria-label="Notifications" class="icon"></button>
+        <a id="avatar" href="settings.html" aria-label="Admin profile">A</a>
+      </header>
+      <div class="wrap">
+        <div class="line heading">
+          <h1>Customers</h1>
+          <div id="actions" class="actions"></div>
         </div>
-        <p id="empty"></p>
-      </main>
+        <div id="message" role="status"></div>
+        <main aria-label="Customers"><div class="skeleton">Loading…</div></main>
+      </div>
     </div>
+    <dialog id="drawer" aria-labelledby="dialogTitle">
+      <div class="line">
+        <h2 id="dialogTitle"></h2>
+        <button
+          class="close icon"
+          aria-label="Close"
+          data-icon="close"
+        ></button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
   </body>
 </html>

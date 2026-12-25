@@ -1,67 +1,118 @@
 // MODULE A4 · Owner: Mouen
-if (requireAdmin() !== false) {
-  const params = new URLSearchParams(location.search);
-  const id = params.get("id");
-  params.delete("id");
-  findEl("#back").href = "orders.html?" + params;
-  const path = "/admin/orders/" + id;
-  const steps = { pending: "paid", paid: "shipped", shipped: "delivered" };
-
-  async function loadOrder() {
+if (requireAdmin())
+  start(async () => {
+    const id = query.get("id");
+    query.delete("id");
     if (!/^[1-9]\d*$/.test(id)) throw new Error("Order not found.");
-    const order = await api(path);
-    findEl("h1").textContent = "Order #" + (order.order_number ?? order.id);
-    findEl("#summary").replaceChildren(
-      element("h2", order.user?.name || "Customer"),
-      element("p", order.user?.email),
-      element("p", "Ship to: " + order.shipping_address),
-      element("p", formatDate(order.created_at)),
-      badge(order.status),
-    );
-    const rows = findEl("tbody");
-    rows.replaceChildren();
-    for (const item of order.items) {
-      const price = item.price ?? item.unit_price;
-      addRow(rows, [
-        item.product_name ?? item.name ?? item.product?.name,
-        money(price),
-        item.quantity,
-        money(price * item.quantity),
-      ]);
-    }
-    findEl("#empty").textContent = order.items.length
-      ? ""
-      : "No items in this order.";
-    findEl("#total").textContent = "Total: " + money(order.total);
-    const buttons = findEl("#actions");
-    buttons.replaceChildren();
-    const next = steps[order.status];
-    if (next) {
-      buttons.append(
-        action("Mark as " + next, () => update(next), "primary"),
-        action("Cancel order", () => update("cancelled"), "danger"),
+    const path = "/admin/orders/" + id;
+    const [order, items] = await Promise.all([
+      api(path),
+      products().catch(() => []),
+    ]);
+    function draw(o) {
+      const next = { pending: "paid", paid: "shipped", shipped: "delivered" }[
+        o.status
+      ];
+      one("h1").textContent = "Order #" + id;
+      document.title = "Ehab Shop · Invoice #" + id;
+      const update = (status) => {
+        if (
+          status === "cancelled" &&
+          !confirm(
+            "Cancel this order? The server will return its items to stock.",
+          )
+        )
+          return;
+        runTask(async () => {
+          await api(path, { method: "PATCH", body: { status } });
+          try {
+            draw(await api(path));
+          } catch {
+            main.replaceChildren(
+              btn("Status saved. Reload order", () => location.reload()),
+            );
+          }
+          return "Status updated.";
+        });
+      };
+      const progress = div("steps");
+      if (o.status !== "cancelled")
+        states
+          .slice(0, 4)
+          .forEach((s, i) =>
+            progress.append(
+              el("span", i <= states.indexOf(o.status) ? "done" : "", s),
+            ),
+          );
+      const controls = div("actions");
+      if (next)
+        controls.append(
+          btn("Mark as " + next, () => update(next), "primary"),
+          btn("Cancel order", () => update("cancelled"), "danger"),
+        );
+      const invoice = div(
+        "panel stack invoice",
+        div(
+          "line",
+          el("h2", "", "Ehab Shop · Invoice #" + id),
+          badge(o.status),
+        ),
+        note(formatDate(o.created_at)),
+        el("h3", "", o.user?.name || "Customer"),
+        note(o.user?.email || "Email unavailable"),
+        el("p", "", "Ship to: " + o.shipping_address),
+        table(
+          ["", "Product", "Unit price", "Quantity", "Subtotal"],
+          o.items.map((i) => {
+            const price = i.price ?? i.unit_price;
+            const product = items.find((p) => p.id === i.product_id);
+            return [
+              product ? picture(product) : "",
+              i.product_name ?? i.name ?? product?.name,
+              money(price),
+              i.quantity,
+              money(price * i.quantity),
+            ];
+          }),
+        ),
+        el("h2", "", "Total · " + money(o.total)),
+      );
+      const print = (label) =>
+        btn(label, () => {
+          document.body.classList.toggle(
+            "invoiceOnly",
+            label === "Print invoice",
+          );
+          window.print();
+        });
+      actions.replaceChildren(
+        link("All orders", "orders.html?" + query),
+        btn("Refresh", () => location.reload()),
+        print("Print order"),
+        print("Print invoice"),
+        btn("Export CSV", () =>
+          download("order-" + id, [
+            ["Order", "Product", "Unit price", "Quantity", "Total"],
+            ...o.items.map((i) => [
+              id,
+              i.product_name,
+              i.price,
+              i.quantity,
+              i.price * i.quantity,
+            ]),
+          ]),
+        ),
+      );
+      main.replaceChildren(
+        progress,
+        controls,
+        invoice,
+        div(
+          "actions",
+          btn("Copy order number", () => copy(String(id))),
+          btn("Copy shipping address", () => copy(o.shipping_address)),
+        ),
       );
     }
-    findEl("section").hidden = false;
-  }
-
-  function update(status) {
-    if (
-      status === "cancelled" &&
-      !confirm("Cancel this order and return its items to stock?")
-    )
-      return;
-    findEl("#status-error").textContent = "";
-    runTask(async () => {
-      await api(path, { method: "PATCH", body: { status } });
-      findEl("section").hidden = true;
-      try {
-        await loadOrder();
-      } catch {
-        throw new Error("Status saved. Reload to see the updated order.");
-      }
-      return "Order updated.";
-    });
-  }
-  runTask(loadOrder);
-}
+    draw(order);
+  });

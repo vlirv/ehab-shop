@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Product editor · Ehab Shop</title>
+    <title>Product · Ehab Shop</title>
     <link rel="stylesheet" href="../shared/css/base.css" />
     <link rel="stylesheet" href="css/admin.css" />
     <script defer src="../shared/js/config.js"></script>
@@ -14,77 +14,45 @@
     <script defer src="js/management.js"></script>
     <script defer src="js/product-form.js"></script>
   </head>
-  <body>
-    <header>
-      <a href="../shop/index.html"
-        ><b class="logo"><i></i>Ehab Shop</b></a
-      ><button
-        class="icon theme"
-        type="button"
-        aria-label="Switch theme"
-        data-icon="theme"
-      ></button>
-      <nav>
-        <a href="index.html">Dashboard</a><a href="products.html">Products</a
-        ><a href="categories.html">Categories</a
-        ><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
-      </nav>
-      <button id="logout">Sign out</button>
-    </header>
-    <div class="wrap">
-      <small>GROUP 04 / ADMIN</small>
-      <h1>Product editor</h1>
-      <div id="message" role="status"></div>
-      <main>
-        <form class="login">
-          <label
-            >Name<input
-              name="name"
-              type="text"
-              required
-              aria-describedby="name-error" /><small
-              id="name-error"
-              role="alert"
-            ></small></label
-          ><label
-            >Category<select name="category_id">
-              <option value="">Uncategorized</option></select
-            ><small id="category_id-error"></small></label
-          ><label
-            >Price<input
-              name="price"
-              type="number"
-              min="0"
-              step=".01"
-              required
-              aria-describedby="price-error" /><small
-              id="price-error"
-              role="alert"
-            ></small></label
-          ><label
-            >Stock<input
-              name="stock"
-              type="number"
-              required
-              min="0"
-              aria-describedby="stock-error" /><small
-              id="stock-error"
-              role="alert"
-            ></small></label
-          ><label
-            >Image URL<input
-              name="image_url"
-              type="url"
-              aria-describedby="image_url-error" /><small
-              id="image_url-error"
-              role="alert"
-            ></small></label
-          ><img hidden width="120" alt="Product preview" /><label
-            >Description<textarea name="description"></textarea
-            ><small id="description-error"></small></label
-          ><button>Save product</button>
-        </form>
-      </main>
+  <body data-page="product-form">
+    <aside id="sidebar" aria-label="Admin navigation"></aside>
+    <div class="workspace">
+      <header>
+        <button
+          id="collapse"
+          aria-label="Toggle navigation"
+          class="icon"
+          data-icon="menu"
+        ></button>
+        <div class="crumb">Admin / <b>Product</b></div>
+        <button id="find" aria-label="Search store">
+          <span data-icon="search"></span><span>Search store</span
+          ><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme icon" aria-label="Toggle theme"></button>
+        <button id="bell" aria-label="Notifications" class="icon"></button>
+        <a id="avatar" href="settings.html" aria-label="Admin profile">A</a>
+      </header>
+      <div class="wrap">
+        <div class="line heading">
+          <h1>Product</h1>
+          <div id="actions" class="actions"></div>
+        </div>
+        <div id="message" role="status"></div>
+        <main aria-label="Product"><div class="skeleton">Loading…</div></main>
+      </div>
     </div>
+    <dialog id="drawer" aria-labelledby="dialogTitle">
+      <div class="line">
+        <h2 id="dialogTitle"></h2>
+        <button
+          class="close icon"
+          aria-label="Close"
+          data-icon="close"
+        ></button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
   </body>
 </html>
