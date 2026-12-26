@@ -28,7 +28,7 @@ if (requireAdmin()) {
         p.name,
         p.category?.name || "—",
         money(p.price),
-        el("span", p.stock < 5 ? "error" : "", p.stock),
+        el("span", p.stock < 5 ? "error" : "", p.stock < 5 ? p.stock + " (low)" : p.stock),
         el("div", "buttons", edit, remove),
       ]);
     }
