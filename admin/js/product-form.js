@@ -29,6 +29,9 @@ if (requireAdmin()) {
       all("form small").forEach((n) => (n.textContent = ""));
       for (const f of fields) f.removeAttribute("aria-invalid");
       const body = Object.fromEntries(new FormData(form));
+            body.name = body.name.trim();
+      if (!body.name)
+        return fieldErrors({ errors: { name: "Enter a product name." } });
       for (const k of ["price", "stock", "category_id"])
         body[k] = body[k] === "" ? null : Number(body[k]);
       if (!body.image_url) body.image_url = null;
