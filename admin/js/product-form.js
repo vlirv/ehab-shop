@@ -27,6 +27,7 @@ if (requireAdmin()) {
     form.onsubmit = (e) => {
       e.preventDefault();
       all("form small").forEach((n) => (n.textContent = ""));
+      for (const f of fields) f.removeAttribute("aria-invalid");
       const body = Object.fromEntries(new FormData(form));
       for (const k of ["price", "stock", "category_id"])
         body[k] = body[k] === "" ? null : Number(body[k]);
