@@ -2,6 +2,8 @@
 document.querySelector("form").onsubmit = async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
+    all("form small").forEach((n) => (n.textContent = ""));
+  for (const f of form.elements) f.removeAttribute("aria-invalid");
   await runTask(async () => {
     const result = await api("/auth/login", {
       method: "POST",
