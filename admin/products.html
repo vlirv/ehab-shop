@@ -1,61 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>Products · Ehab Shop</title>
-    <link rel="stylesheet" href="../shared/css/base.css" />
-    <link rel="stylesheet" href="css/admin.css" />
-    <script defer src="../shared/js/config.js"></script>
-    <script defer src="../shared/js/api.js"></script>
-    <script defer src="../shared/js/ui.js"></script>
-    <script defer src="../shared/js/motion.js"></script>
-    <script defer src="js/management.js"></script>
-    <script defer src="js/products.js"></script>
-  </head>
-  <body>
-    <header>
-      <a href="../shop/index.html"
-        ><b class="logo"><i></i>Ehab Shop</b></a
-      ><button
-        class="icon theme"
-        type="button"
-        aria-label="Switch theme"
-        data-icon="theme"
-      ></button>
-      <nav>
-        <a href="index.html">Dashboard</a
-        ><a href="products.html" aria-current="page">Products</a
-        ><a href="categories.html">Categories</a
-        ><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
-      </nav>
-      <button id="logout">Sign out</button>
-    </header>
-    <div class="wrap">
-      <small>GROUP 04 / ADMIN</small>
-      <h1>Products</h1>
-      <div id="message" role="status"></div>
-      <main>
-        <a class="btn" href="product-form.html">Add product</a
-        ><label>Find products<input type="search" /></label>
-        <div class="scroll" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>Image</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <div id="pager"></div>
-      </main>
-    </div>
-  </body>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Products · Ehab Shop</title>
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script defer src="../shared/js/config.js"></script>
+  <script defer src="../shared/js/api.js"></script>
+  <script defer src="../shared/js/ui.js"></script>
+  <script defer src="../shared/js/motion.js"></script>
+  <script defer src="js/management.js"></script>
+  <script defer src="js/products.js"></script>
+</head>
+
+<body>
+  <header>
+    <a href="../shop/index.html"><b class="logo"><i></i>Ehab Shop</b></a><button class="icon theme" type="button"
+      aria-label="Switch theme" data-icon="theme"></button>
+    <nav>
+      <a href="index.html">Dashboard</a><a href="products.html" aria-current="page">Products</a><a
+        href="categories.html">Categories</a><a href="customers.html">Customers</a><a href="orders.html">Orders</a>
+    </nav>
+    <button id="logout">Sign out</button>
+  </header>
+  <div class="wrap">
+    <small>GROUP 04 / ADMIN</small>
+    <h1>Products</h1>
+    <div id="message" role="status"></div>
+    <main>
+      <a class="btn" href="product-form.html">Add product</a><label>Find products<input type="search" /></label>
+      <div class="scroll" tabindex="0" role="region" aria-label="Products table">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="pager"></div>
+    </main>
+  </div>
+</body>
+
 </html>
