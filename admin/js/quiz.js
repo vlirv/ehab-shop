@@ -1,181 +1,133 @@
 if (requireAdmin()) {
   const prefix = "QUIZ-6216";
-  const editPrice = new URLSearchParams(location.search).get("version") === "B";
-  const field = editPrice ? "price" : "stock";
-  const form = document.getElementById("addForm");
-  const add = document.getElementById("addBtn");
-  const category = document.getElementById("category");
-  const message = document.getElementById("message");
-  const info = document.getElementById("status");
-  const list = document.getElementById("list");
-  const errors = {};
-  message.setAttribute("role", "status");
-  info.setAttribute("role", "status");
-  if (editPrice) {
-    const heading = document.createElement("th");
-    heading.textContent = "Value";
-    document.querySelector("thead tr").append(heading);
-  }
+  const mine = product => product.name.startsWith(prefix + " ");
+  const versionB = new URLSearchParams(location.search).get("version") === "B";
+  const field = versionB ? "price" : "stock";
+  const form = one("#addForm");
+  const add = one("#addBtn");
+  const message = one("#message");
+  const list = one("#list");
+  const status = one("#status");
+  if (versionB) one("thead tr").append(el("th", "", "Value"));
 
-  for (const input of form.querySelectorAll("input, select")) {
-    const error = document.createElement("div");
-    error.className = "error";
-    error.id = input.name + "-error";
-    input.setAttribute("aria-describedby", error.id);
-    input.after(error);
-    errors[input.name] = error;
-  }
-
-  function mine(product) {
-    return product.name === prefix || product.name?.startsWith(prefix + " ");
-  }
-
+  // 1. Load categories
   async function loadCategories() {
-    message.textContent = "Loading categories…";
-    const groups = await api("/categories");
-    category.add(new Option("No category", ""));
-    for (const group of groups) {
-      const option = document.createElement("option");
-      option.value = group.id;
-      option.textContent = group.name;
-      category.append(option);
-    }
-    message.textContent = "";
-  }
-
-  function showCount() {
-    info.textContent = list.rows.length ? list.rows.length + " quiz products" :
-      "No quiz products yet. Add your first product above.";
-  }
-
-  async function loadProducts() {
-    info.textContent = "Loading your products…";
-    const products = [];
-    let page = 1;
-    try {
-      while (true) {
-        const result = await api("/products?search=" + prefix + "&page=" + page);
-        products.push(...result.data.filter(mine));
-        if (page >= (result.last_page || 1)) break;
-        page++;
-      }
-      list.replaceChildren();
-      products.forEach(showProduct);
-      showCount();
-    } catch (error) {
-      info.textContent = "Could not load products. " + error.message;
-    }
-  }
-
-  function showProduct(product) {
-    const row = list.insertRow();
-    row.insertCell().textContent = product.name;
-    row.insertCell().textContent = product.category?.name || "No category";
-    const price = row.insertCell();
-    const stock = row.insertCell();
-    const actions = row.insertCell();
-    const value = editPrice ? row.insertCell() : null;
-    const input = document.createElement("input");
-    input.type = "number";
-    input.step = editPrice ? "0.01" : "1";
-    input.min = editPrice ? "0.01" : "0";
-    input.setAttribute("aria-label", field + " for " + product.name);
-    (editPrice ? price : stock).append(input);
-    function display() {
-      input.value = product[field];
-      if (editPrice) {
-        stock.textContent = product.stock;
-        value.textContent = formatPrice(product.price * product.stock);
-      } else price.textContent = formatPrice(product.price);
-    }
-    display();
-    const save = document.createElement("button");
-    const remove = document.createElement("button");
-    save.textContent = "Save";
-    remove.textContent = "Delete";
-    actions.append(save, remove);
-
-    async function change(deleting) {
-      if (!mine(product) || !Number.isSafeInteger(product.id)) return;
-      const number = input.valueAsNumber;
-      if (deleting) {
-        if (!confirm("Delete " + product.name + "?")) return;
-      } else if (!Number.isFinite(number) || !input.validity.valid) {
-        message.textContent = editPrice ? "Enter a positive price with up to two decimals." :
-          "Enter a whole stock quantity of zero or more.";
-        input.focus();
-        return;
-      }
-      save.disabled = remove.disabled = input.disabled = true;
-      message.textContent = deleting ? "Deleting…" : "Saving…";
-      try {
-        const path = "/products/" + product.id;
-        const current = await api(path);
-        if (current.id !== product.id || !mine(current)) {
-          throw new Error("This product no longer belongs to your quiz.");
-        }
-        if (deleting) {
-          await api(path, { method: "DELETE" });
-          row.remove();
-          showCount();
-          message.textContent = "Product deleted.";
-        } else {
-          const updated = await api(path, { method: "PUT", body: { [field]: number } });
-          product[field] = updated?.[field] ?? number;
-          if (editPrice) product.stock = updated?.stock ?? current.stock;
-          display();
-          message.textContent = "Product updated.";
-        }
-      } catch (error) {
-        message.textContent = error.message;
-      } finally {
-        save.disabled = remove.disabled = input.disabled = false;
-      }
-    }
-    save.onclick = () => change(false);
-    remove.onclick = () => change(true);
-  }
-
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (add.disabled) return;
-    for (const error of Object.values(errors)) error.textContent = "";
-    const fields = form.elements;
-    const name = fields.name.value.trim().replace(/^QUIZ-6216(?:\s+|$)/i, "");
-    message.textContent = "";
-    if (!name) errors.name.textContent = "Enter a product name.";
-    if (!(fields.price.valueAsNumber > 0)) errors.price.textContent = "Enter a positive price.";
-    if (!(fields.stock.valueAsNumber >= 0)) errors.stock.textContent = "Enter stock of zero or more.";
-    if (Object.values(errors).some(error => error.textContent)) return;
     add.disabled = true;
-    message.textContent = "Adding product…";
+    message.textContent = "Loading categories…";
     try {
-      await api("/products", {
-        method: "POST",
-        body: {
-          name: prefix + " " + name,
-          price: fields.price.valueAsNumber,
-          stock: fields.stock.valueAsNumber,
-          category_id: category.value ? Number(category.value) : null
-        }
-      });
+      const categories = await api("/categories");
+      one("#category").add(new Option("No category", ""));
+      for (const category of categories) {
+        const option = el("option");
+        option.value = category.id;
+        option.textContent = category.name;
+        one("#category").append(option);
+      }
+      message.textContent = "";
+    } catch (error) {
+      message.textContent = "Could not load categories. " + error.message;
+    }
+    add.disabled = false;
+  }
+
+  // 2. Add a product
+  for (const input of all("input, select", form)) {
+    const hint = el("div", "error");
+    hint.id = input.name + "-error";
+    input.after(hint);
+    if (input.type !== "select-one") input.required = true;
+  }
+  form.onsubmit = async event => {
+    event.preventDefault();
+    for (const hint of all(".error", form)) hint.textContent = "";
+    for (const input of form.elements) input.removeAttribute("aria-invalid");
+    const name = one("#name").value.trim().replace(/^QUIZ-6216(?:\s+|$)/i, "");
+    if (!name) return fieldErrors({ errors: { name: "Enter a name." } });
+    add.disabled = true;
+    try {
+      const body = {
+        name: prefix + " " + name,
+        price: one("#price").valueAsNumber,
+        stock: one("#stock").valueAsNumber,
+        category_id: Number(one("#category").value) || null
+      };
+      await api("/products", { method: "POST", body });
       form.reset();
       message.textContent = "Product added.";
       await loadProducts();
     } catch (error) {
+      if (error.status === 422) fieldErrors(error);
       message.textContent = error.message;
-      if (error.status === 422) {
-        for (const [key, details] of Object.entries(error.errors || {})) {
-          if (errors[key]) errors[key].textContent = [details].flat().join(" ");
-        }
-      }
-    } finally {
-      add.disabled = false;
     }
+    add.disabled = false;
   };
 
-  add.disabled = true;
-  Promise.all([loadCategories().catch(error => {
-    message.textContent = "Could not load categories. " + error.message;
-  }), loadProducts()]).then(() => { add.disabled = false; });
+  // 3. Show only my products
+  async function loadProducts() {
+    status.textContent = "Loading products…";
+    list.replaceChildren();
+    try {
+      let lastPage = 1;
+      for (let page = 1; page <= lastPage; page++) {
+        const result = await api("/products?search=" + prefix + "&page=" + page);
+        for (const product of result.data) {
+          if (mine(product)) showRow(product);
+        }
+        lastPage = result.last_page || 1;
+      }
+      status.textContent = list.rows.length ? "" : "No quiz products yet.";
+    } catch (error) {
+      status.textContent = "Could not load products. " + error.message;
+    }
+  }
+
+  function showRow(product) {
+    const row = list.insertRow();
+    row.insertCell().textContent = product.name;
+    row.insertCell().textContent = product.category?.name || "No category";
+    const input = el("input");
+    input.type = "number";
+    input.required = true;
+    input.min = versionB ? "0.01" : "0";
+    input.step = versionB ? "0.01" : "1";
+    input.value = product[field];
+    input.setAttribute("aria-label", field + " for " + product.name);
+    const price = row.insertCell();
+    const stock = row.insertCell();
+    if (versionB) stock.textContent = product.stock;
+    else price.textContent = formatPrice(product.price);
+    (versionB ? price : stock).append(input);
+    const save = button("Save", () => change("PUT"));
+    const remove = button("Delete", () => change("DELETE"));
+    row.insertCell().append(save, remove);
+    if (versionB) row.insertCell().textContent = formatPrice(product.price * product.stock);
+
+    // 4. Update or 5. Delete
+    async function change(method) {
+      if (method === "PUT" && !input.reportValidity()) return;
+      if (method === "DELETE" && !confirm("Delete " + product.name + "?")) return;
+      save.disabled = remove.disabled = input.disabled = true;
+      try {
+        const path = "/products/" + product.id;
+        const current = await api(path);
+        if (!mine(current)) throw new Error("This is not your quiz product.");
+        if (method === "PUT") {
+          await api(path, { method, body: { [field]: input.valueAsNumber } });
+          message.textContent = "Product updated.";
+          await loadProducts();
+        } else {
+          await api(path, { method });
+          row.remove();
+          if (!list.rows.length) status.textContent = "No quiz products yet.";
+          message.textContent = "Product deleted.";
+        }
+      } catch (error) {
+        message.textContent = error.message;
+      }
+      save.disabled = remove.disabled = input.disabled = false;
+    }
+  }
+
+  loadCategories();
+  loadProducts();
 }
