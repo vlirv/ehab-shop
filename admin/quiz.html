@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Stock</title>
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main>
+    <h1>Quick Stock</h1>
+    <div id="message"></div>
+
+    <form id="addForm">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text">
+      <label for="price">Price</label>
+      <input id="price" name="price" type="number" step="0.01">
+      <label for="stock">Stock</label>
+      <input id="stock" name="stock" type="number">
+      <label for="category">Category</label>
+      <select id="category" name="category_id"></select>
+      <button id="addBtn" type="submit">Add product</button>
+    </form>
+
+    <h2>My quiz products</h2>
+    <p id="status"></p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </main>
+
+  <script src="../shared/js/config.js"></script>
+  <script src="../shared/js/api.js"></script>
+  <script src="../shared/js/ui.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
