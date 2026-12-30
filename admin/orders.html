@@ -1,21 +1,41 @@
+<!-- Line 1: Declare HTML5 so the browser uses standards mode. -->
 <!doctype html>
+<!-- Line 2: Define the html element. -->
 <html lang="en">
+  <!-- Line 3: Define the head element. -->
   <head>
+    <!-- Line 4: Define the meta element for the page metadata. -->
     <meta charset="utf-8" />
+    <!-- Line 5: Define the meta element for the page metadata with name set to viewport. -->
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Line 6: Define the link element for the linked resource such as a stylesheet with href set to data:,. -->
     <link rel="icon" href="data:," />
+    <!-- Line 7: Define the title element. -->
     <title>Orders · Ehab Shop</title>
+    <!-- Line 8: Define the link element for the linked resource such as a stylesheet with href set to ../shared/css/base.css. -->
     <link rel="stylesheet" href="../shared/css/base.css" />
+    <!-- Line 9: Define the link element for the linked resource such as a stylesheet with href set to css/admin.css. -->
     <link rel="stylesheet" href="css/admin.css" />
+    <!-- Deferred scripts run after HTML is parsed. Shared scripts load before the page script. -->
+    <!-- Line 11: Define the script element for the JavaScript dependency with src set to ../shared/js/config.js. -->
     <script defer src="../shared/js/config.js"></script>
+    <!-- Line 12: Define the script element for the JavaScript dependency with src set to ../shared/js/api.js. -->
     <script defer src="../shared/js/api.js"></script>
+    <!-- Line 13: Define the script element for the JavaScript dependency with src set to ../shared/js/ui.js. -->
     <script defer src="../shared/js/ui.js"></script>
+    <!-- Line 14: Define the script element for the JavaScript dependency with src set to ../shared/js/motion.js. -->
     <script defer src="../shared/js/motion.js"></script>
+    <!-- Line 15: Define the script element for the JavaScript dependency with src set to js/management.js. -->
     <script defer src="js/management.js"></script>
+    <!-- Line 16: Define the script element for the JavaScript dependency with src set to js/orders.js. -->
     <script defer src="js/orders.js"></script>
+  <!-- Line 17: Close the head element. -->
   </head>
+  <!-- Line 18: Define the body element. -->
   <body>
+    <!-- Line 19: Define the header element. -->
     <header>
+      <!-- Line 20: Define the a element for the navigation link with href set to ../shop/index.html. -->
       <a href="../shop/index.html"
         ><b class="logo"><i></i>Ehab Shop</b></a
       ><button
@@ -24,51 +44,107 @@
         aria-label="Switch theme"
         data-icon="theme"
       ></button>
+      <!-- Line 21: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 22: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 23: Set the class attribute on the element being declared. -->
+      <!-- Line 24: Set the type attribute on the element being declared. -->
+      <!-- Line 25: Set the aria-label attribute on the element being declared. -->
+      <!-- Line 26: Set the data-icon attribute on the element being declared. -->
+      <!-- Line 27: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 28: Define the nav element. -->
       <nav>
+        <!-- Line 29: Define the a element for the navigation link with href set to index.html. -->
         <a href="index.html">Dashboard</a><a href="products.html">Products</a
         ><a href="categories.html">Categories</a
         ><a href="customers.html">Customers</a
         ><a href="orders.html" aria-current="page">Orders</a>
+      <!-- Line 30: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 31: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 32: Finish the opening tag so the browser can read the element. -->
+      <!-- Line 33: Close the nav element. -->
       </nav>
+      <!-- Line 34: Define the button element for the interactive button with id set to logout. -->
       <button id="logout">Sign out</button>
+    <!-- Line 35: Close the header element. -->
     </header>
+    <!-- Line 36: Define the div element for the container for layout or JavaScript updates with class set to wrap. -->
     <div class="wrap">
+      <!-- Line 37: Define the small element. -->
       <small>GROUP 04 / ADMIN</small>
+      <!-- Line 38: Define the h1 element. -->
       <h1>Orders</h1>
+      <!-- Line 39: Define the div element for the container for layout or JavaScript updates with id set to message. -->
       <div id="message" role="status"></div>
+      <!-- Load a page of orders using the selected status and keep the pagination controls in sync. -->
+      <!-- Line 41: Define the main element for the main page content. -->
       <main>
+        <!-- Line 42: Define the label element for the label for a form input. -->
         <label
           >Order status<select>
+            <!-- Line 43: Finish the opening tag so the browser can read the element. -->
+            <!-- Line 44: Define the option element. -->
             <option value="">All statuses</option>
+            <!-- Line 45: Define the option element. -->
             <option value="pending">Pending</option>
+            <!-- Line 46: Define the option element. -->
             <option value="paid">Paid</option>
+            <!-- Line 47: Define the option element. -->
             <option value="shipped">Shipped</option>
+            <!-- Line 48: Define the option element. -->
             <option value="delivered">Delivered</option>
+            <!-- Line 49: Define the option element. -->
             <option value="cancelled">Cancelled</option>
+          <!-- Line 50: Close the select element. -->
           </select>
+        <!-- Line 51: Close the label element. -->
         </label>
+        <!-- Line 52: Define the div element for the container for layout or JavaScript updates with class set to scroll. -->
         <div class="scroll" tabindex="0" role="region" aria-label="Data table">
+          <!-- Line 53: Define the table element. -->
           <table>
+            <!-- Line 54: Define the thead element. -->
             <thead>
+              <!-- Line 55: Define the tr element for the table row. -->
               <tr>
+                <!-- Line 56: Define the th element for the table header cell. -->
                 <th scope="col">Order</th>
+                <!-- Line 57: Define the th element for the table header cell. -->
                 <th scope="col">Customer</th>
+                <!-- Line 58: Define the th element for the table header cell. -->
                 <th scope="col">Date</th>
+                <!-- Line 59: Define the th element for the table header cell. -->
                 <th scope="col">Items</th>
+                <!-- Line 60: Define the th element for the table header cell. -->
                 <th scope="col">Total</th>
+                <!-- Line 61: Define the th element for the table header cell. -->
                 <th scope="col">Status</th>
+              <!-- Line 62: Close the tr element. -->
               </tr>
+            <!-- Line 63: Close the thead element. -->
             </thead>
+            <!-- Line 64: Define the tbody element. -->
             <tbody></tbody>
+          <!-- Line 65: Close the table element. -->
           </table>
+        <!-- Line 66: Close the div element. -->
         </div>
+        <!-- Line 67: Define the p element with id set to empty. -->
         <p id="empty"></p>
+        <!-- Line 68: Define the footer element. -->
         <footer>
+          <!-- Line 69: Define the button element for the interactive button with id set to previous. -->
           <button id="previous">Previous</button>
+          <!-- Line 70: Define the span element with id set to page. -->
           <span id="page"> </span>
+          <!-- Line 71: Define the button element for the interactive button with id set to next. -->
           <button id="next">Next</button>
+        <!-- Line 72: Close the footer element. -->
         </footer>
+      <!-- Line 73: Close the main element. -->
       </main>
+    <!-- Line 74: Close the div element. -->
     </div>
+  <!-- Line 75: Close the body element. -->
   </body>
+<!-- Line 76: Close the html element. -->
 </html>

@@ -1,335 +1,673 @@
+/* Base styles and shared controls for the storefront and admin pages. */
+/* Match this selector or animation stage for the rule below. */
 @view-transition {
+  /* Set navigation to auto for the current selection. */
   navigation: auto;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 :root {
+  /* Set --bg to #fcfcfa for the current selection. */
   --bg: #fcfcfa;
+  /* Set --panel to #f0f0ec for the current selection. */
   --panel: #f0f0ec;
+  /* Set --ink to #171815 for the current selection. */
   --ink: #171815;
+  /* Set --muted to #5f605b for the current selection. */
   --muted: #5f605b;
+  /* Set --accent to #ff561b for the current selection. */
   --accent: #ff561b;
+  /* Set --edge to #d9dad4 for the current selection. */
   --edge: #d9dad4;
+  /* Set --ease to cubic-bezier(0.16, 1, 0.3, 1) for the current selection. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Set --shadow to 0 20px 54px #24201612 for the current selection. */
   --shadow: 0 20px 54px #24201612;
+  /* Set --bad to #ad2614 for the current selection. */
   --bad: #ad2614;
+  /* Set --width to min(93%, 1590px) for the current selection. */
   --width: min(93%, 1590px);
+  /* Set font-family to Arial, Helvetica, sans-serif for the current selection. */
   font-family: Arial, Helvetica, sans-serif;
+  /* Set scroll-padding-top to 95px for the current selection. */
   scroll-padding-top: 95px;
+  /* Set scroll-behavior to smooth for the current selection. */
   scroll-behavior: smooth;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 :root[data-theme="dark"] {
+  /* Set color-scheme to dark for the current selection. */
   color-scheme: dark;
+  /* Set --bg to #141512 for the current selection. */
   --bg: #141512;
+  /* Set --ink to #fafaf2 for the current selection. */
   --ink: #fafaf2;
+  /* Set --panel to #242522 for the current selection. */
   --panel: #242522;
+  /* Set --muted to #bcbbb4 for the current selection. */
   --muted: #bcbbb4;
+  /* Set --edge to #454541 for the current selection. */
   --edge: #454541;
+  /* Set --bad to #ffa587 for the current selection. */
   --bad: #ffa587;
+  /* Set --shadow to 0 14px 42px #0004 for the current selection. */
   --shadow: 0 14px 42px #0004;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 * {
+  /* Set box-sizing to border-box for the current selection. */
   box-sizing: border-box;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 [hidden] {
+  /* Set layout mode to none !important for the current selection. */
   display: none !important;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 body {
+  /* Set outer spacing to 0 for the current selection. */
   margin: 0;
+  /* Set background to var(--bg) for the current selection. */
   background: var(--bg);
+  /* Set text color to var(--ink) for the current selection. */
   color: var(--ink);
+  /* Set line-height to 1.45 for the current selection. */
   line-height: 1.45;
+  /* Set overflow-wrap to anywhere for the current selection. */
   overflow-wrap: anywhere;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h1,
+/* Match this selector or animation stage for the rule below. */
 h2,
+/* Match this selector or animation stage for the rule below. */
 h3,
+/* Match this selector or animation stage for the rule below. */
 p {
+  /* Set outer spacing to 0 for the current selection. */
   margin: 0;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h1,
+/* Match this selector or animation stage for the rule below. */
 h2,
+/* Match this selector or animation stage for the rule below. */
 h3 {
+  /* Set line-height to 1.04 for the current selection. */
   line-height: 1.04;
+  /* Set letter-spacing to -0.055em for the current selection. */
   letter-spacing: -0.055em;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h1 {
+  /* Set text size to clamp(36px, 5vw, 76px) for the current selection. */
   font-size: clamp(36px, 5vw, 76px);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h2 {
+  /* Set text size to clamp(30px, 3.3vw, 56px) for the current selection. */
   font-size: clamp(30px, 3.3vw, 56px);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h3 {
+  /* Set text size to clamp(23px, 2vw, 38px) for the current selection. */
   font-size: clamp(23px, 2vw, 38px);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 a,
+/* Match this selector or animation stage for the rule below. */
 button {
+  /* Set text color to inherit for the current selection. */
   color: inherit;
+  /* Set text-decoration to none for the current selection. */
   text-decoration: none;
+  /* Set cursor to pointer for the current selection. */
   cursor: pointer;
+  /* Set transition to  for the current selection. */
   transition:
+    /* Match this selector or animation stage for the rule below. */
     background 0.25s,
+    /* Match this selector or animation stage for the rule below. */
     color 0.25s,
+    /* Match this selector or animation stage for the rule below. */
     scale 0.2s,
+    /* Match this selector or animation stage for the rule below. */
     box-shadow 0.3s,
+    /* Continue the selector, value, or declaration above. */
     translate 0.25s var(--ease);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 a:hover {
+  /* Set text-decoration to underline for the current selection. */
   text-decoration: underline;
+  /* Set text-underline-offset to 5px for the current selection. */
   text-underline-offset: 5px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button,
+/* Match this selector or animation stage for the rule below. */
 .btn,
+/* Match this selector or animation stage for the rule below. */
 input,
+/* Match this selector or animation stage for the rule below. */
 textarea,
+/* Match this selector or animation stage for the rule below. */
 select {
+  /* Set font to inherit for the current selection. */
   font: inherit;
+  /* Set inner spacing to 12px 19px for the current selection. */
   padding: 12px 19px;
+  /* Set corner rounding to 14px for the current selection. */
   border-radius: 14px;
+  /* Set border to 1px solid var(--edge) for the current selection. */
   border: 1px solid var(--edge);
+  /* Set background to var(--bg) for the current selection. */
   background: var(--bg);
+  /* Set text color to var(--ink) for the current selection. */
   color: var(--ink);
+  /* Set max-width to 100% for the current selection. */
   max-width: 100%;
+  /* Set min-width to 0 for the current selection. */
   min-width: 0;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 label {
+  /* Set layout mode to grid for the current selection. */
   display: grid;
+  /* Set spacing between children to 5px for the current selection. */
   gap: 5px;
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+  /* Set text size to 14px for the current selection. */
   font-size: 14px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 input,
+/* Match this selector or animation stage for the rule below. */
 select,
+/* Match this selector or animation stage for the rule below. */
 textarea {
+  /* Set font-weight to 400 for the current selection. */
   font-weight: 400;
+  /* Set text size to 16px for the current selection. */
   font-size: 16px;
+  /* Set transition to box-shadow 0.2s for the current selection. */
   transition: box-shadow 0.2s;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 textarea {
+  /* Set min-height to 120px for the current selection. */
   min-height: 120px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 :focus-visible {
+  /* Set outline to 3px solid #347af7 for the current selection. */
   outline: 3px solid #347af7;
+  /* Set outline-offset to 3px for the current selection. */
   outline-offset: 3px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 input:focus,
+/* Match this selector or animation stage for the rule below. */
 textarea:focus {
+  /* Set box-shadow to 0 0 0 5px #fa652521 for the current selection. */
   box-shadow: 0 0 0 5px #fa652521;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button,
+/* Match this selector or animation stage for the rule below. */
 .btn {
+  /* Set border to 0 for the current selection. */
   border: 0;
+  /* Set background to var(--ink) for the current selection. */
   background: var(--ink);
+  /* Set text color to var(--bg) for the current selection. */
   color: var(--bg);
+  /* Set layout mode to inline-flex for the current selection. */
   display: inline-flex;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+  /* Set distribution along the layout axis to center for the current selection. */
   justify-content: center;
+  /* Set spacing between children to 9px for the current selection. */
   gap: 9px;
+  /* Set corner rounding to 40px for the current selection. */
   border-radius: 40px;
+  /* Set text size to 14px for the current selection. */
   font-size: 14px;
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+  /* Set min-height to 44px for the current selection. */
   min-height: 44px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button:hover,
+/* Match this selector or animation stage for the rule below. */
 .btn:hover {
+  /* Set background to var(--accent) for the current selection. */
   background: var(--accent);
+  /* Set text color to #151515 for the current selection. */
   color: #151515;
+  /* Set text-decoration to none for the current selection. */
   text-decoration: none;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button:active,
+/* Match this selector or animation stage for the rule below. */
 .btn:active {
+  /* Set scale to 0.94 for the current selection. */
   scale: 0.94;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button:disabled {
+  /* Set opacity to 0.55 for the current selection. */
   opacity: 0.55;
+  /* Set cursor to default for the current selection. */
   cursor: default;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .icon,
+/* Match this selector or animation stage for the rule below. */
 .plain {
+  /* Set background to none for the current selection. */
   background: none;
+  /* Set text color to inherit for the current selection. */
   color: inherit;
+  /* Set inner spacing to 0 for the current selection. */
   padding: 0;
+  /* Set min-width to 44px for the current selection. */
   min-width: 44px;
+  /* Set position to relative for the current selection. */
   position: relative;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .icon:hover {
+  /* Set background to #8882 for the current selection. */
   background: #8882;
+  /* Set text color to inherit for the current selection. */
   color: inherit;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 svg {
+  /* Set layout mode to block for the current selection. */
   display: block;
+  /* Set width to 21px for the current selection. */
   width: 21px;
+  /* Set height to 21px for the current selection. */
   height: 21px;
+  /* Set fill to none for the current selection. */
   fill: none;
+  /* Set stroke to currentColor for the current selection. */
   stroke: currentColor;
+  /* Set stroke-width to 1.75 for the current selection. */
   stroke-width: 1.75;
+  /* Set stroke-linecap to round for the current selection. */
   stroke-linecap: round;
+  /* Set stroke-linejoin to round for the current selection. */
   stroke-linejoin: round;
+  /* Set transition to transform 0.3s var(--ease) for the current selection. */
   transition: transform 0.3s var(--ease);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 button:hover svg {
+  /* Set transform to scale(1.12) for the current selection. */
   transform: scale(1.12);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header {
+  /* Set position to sticky for the current selection. */
   position: sticky;
+  /* Set top to 0 for the current selection. */
   top: 0;
+  /* Set z-index to 8 for the current selection. */
   z-index: 8;
+  /* Set background to color-mix(in srgb, var(--bg) 90%, transparent) for the current selection. */
   background: color-mix(in srgb, var(--bg) 90%, transparent);
+  /* Set backdrop-filter to blur(16px) for the current selection. */
   backdrop-filter: blur(16px);
+  /* Set layout mode to flex for the current selection. */
   display: flex;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+  /* Set distribution along the layout axis to space-between for the current selection. */
   justify-content: space-between;
+  /* Set spacing between children to 14px for the current selection. */
   gap: 14px;
+  /* Set inner spacing to 18px max(3.5%, (100% - 1590px)/2) for the current selection. */
   padding: 18px max(3.5%, (100% - 1590px)/2);
+  /* Set transition to  for the current selection. */
   transition:
+    /* Match this selector or animation stage for the rule below. */
     padding 0.35s var(--ease),
+    /* Continue the selector, value, or declaration above. */
     box-shadow 0.3s;
+  /* Set text size to 14px for the current selection. */
   font-size: 14px;
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header.compact {
+  /* Set box-shadow to var(--shadow) for the current selection. */
   box-shadow: var(--shadow);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .logo {
+  /* Set layout mode to inline-flex for the current selection. */
   display: inline-flex;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+  /* Set spacing between children to 0.43em for the current selection. */
   gap: 0.43em;
+  /* Set font-weight to 800 for the current selection. */
   font-weight: 800;
+  /* Set letter-spacing to -0.075em for the current selection. */
   letter-spacing: -0.075em;
+  /* Set text size to 25px for the current selection. */
   font-size: 25px;
+  /* Set white-space to nowrap for the current selection. */
   white-space: nowrap;
+  /* Set line-height to 1.1 for the current selection. */
   line-height: 1.1;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .logo i {
+  /* Set layout mode to inline-block for the current selection. */
   display: inline-block;
+  /* Set width to 0.91em for the current selection. */
   width: 0.91em;
+  /* Set height to 0.88em for the current selection. */
   height: 0.88em;
+  /* Set background to repeating-linear-gradient( for the current selection. */
   background: repeating-linear-gradient(
+    /* Match this selector or animation stage for the rule below. */
     0deg,
+    /* Match this selector or animation stage for the rule below. */
     var(--accent) 0 25%,
+    /* Continue the selector, value, or declaration above. */
     transparent 25% 37.5%
+  /* Continue the selector, value, or declaration above. */
   );
+  /* Set transform to skew(-20deg) for the current selection. */
   transform: skew(-20deg);
+  /* Set transition to transform 0.4s var(--ease) for the current selection. */
   transition: transform 0.4s var(--ease);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 a:hover .logo i {
+  /* Set transform to skew(0) rotate(-90deg) for the current selection. */
   transform: skew(0) rotate(-90deg);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header a:has(.logo):hover {
+  /* Set text-decoration to none for the current selection. */
   text-decoration: none;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 nav {
+  /* Set layout mode to flex for the current selection. */
   display: flex;
+  /* Set spacing between children to clamp(16px, 3vw, 55px) for the current selection. */
   gap: clamp(16px, 3vw, 55px);
+  /* Set position to relative for the current selection. */
   position: relative;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 nav:after {
+  /* Set position to absolute for the current selection. */
   position: absolute;
+  /* Set content to "" for the current selection. */
   content: "";
+  /* Set bottom to -7px for the current selection. */
   bottom: -7px;
+  /* Set left to var(--offset) for the current selection. */
   left: var(--offset);
+  /* Set width to var(--length, 0) for the current selection. */
   width: var(--length, 0);
+  /* Set height to 2px for the current selection. */
   height: 2px;
+  /* Set background to var(--accent) for the current selection. */
   background: var(--accent);
+  /* Set transition to  for the current selection. */
   transition:
+    /* Match this selector or animation stage for the rule below. */
     width 0.3s,
+    /* Continue the selector, value, or declaration above. */
     left 0.3s;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 nav a:hover {
+  /* Set text-decoration to none for the current selection. */
   text-decoration: none;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .progress {
+  /* Set position to fixed for the current selection. */
   position: fixed;
+  /* Set top to 0 for the current selection. */
   top: 0;
+  /* Set left to 0 for the current selection. */
   left: 0;
+  /* Set right to 0 for the current selection. */
   right: 0;
+  /* Set height to 3px for the current selection. */
   height: 3px;
+  /* Set transform to scaleX(0) for the current selection. */
   transform: scaleX(0);
+  /* Set transform-origin to left for the current selection. */
   transform-origin: left;
+  /* Set background to var(--accent) for the current selection. */
   background: var(--accent);
+  /* Set z-index to 12 for the current selection. */
   z-index: 12;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .ring {
+  /* Set position to fixed for the current selection. */
   position: fixed;
+  /* Set top to -20px for the current selection. */
   top: -20px;
+  /* Set left to -20px for the current selection. */
   left: -20px;
+  /* Set width to 40px for the current selection. */
   width: 40px;
+  /* Set height to 40px for the current selection. */
   height: 40px;
+  /* Set border to 1px solid var(--accent) for the current selection. */
   border: 1px solid var(--accent);
+  /* Set corner rounding to 50% for the current selection. */
   border-radius: 50%;
+  /* Set pointer-events to none for the current selection. */
   pointer-events: none;
+  /* Set opacity to 0 for the current selection. */
   opacity: 0;
+  /* Set transition to  for the current selection. */
   transition:
+    /* Match this selector or animation stage for the rule below. */
     transform 0.14s ease-out,
+    /* Continue the selector, value, or declaration above. */
     opacity 0.2s;
+  /* Set z-index to 15 for the current selection. */
   z-index: 15;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .ring.active {
+  /* Set opacity to 0.75 for the current selection. */
   opacity: 0.75;
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes enter {
+  /* Match this selector or animation stage for the rule below. */
   from {
+    /* Set opacity to 0 for the current selection. */
     opacity: 0;
+    /* Set transform to translateY(14px) for the current selection. */
     transform: translateY(14px);
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes lift {
+  /* Match this selector or animation stage for the rule below. */
   from {
+    /* Set transform to translateY(110%) for the current selection. */
     transform: translateY(110%);
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes float {
+  /* Match this selector or animation stage for the rule below. */
   50% {
+    /* Set translate to 0 -2% for the current selection. */
     translate: 0 -2%;
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes slide {
+  /* Match this selector or animation stage for the rule below. */
   from {
+    /* Set transform to translateX(100%) for the current selection. */
     transform: translateX(100%);
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes fade {
+  /* Match this selector or animation stage for the rule below. */
   from {
+    /* Set opacity to 0 for the current selection. */
     opacity: 0;
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Define the named animation and its stages. */
 @keyframes leave {
+  /* Match this selector or animation stage for the rule below. */
   0%,
+  /* Match this selector or animation stage for the rule below. */
   65% {
+    /* Set clip-path to inset(0) for the current selection. */
     clip-path: inset(0);
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   100% {
+    /* Set clip-path to inset(0 0 100%) for the current selection. */
     clip-path: inset(0 0 100%);
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Adjust animation for the visitor’s motion preference. */
+/* Apply the enclosed styles only when this media condition matches. */
 @media (prefers-reduced-motion: reduce) {
+  /* Match this selector or animation stage for the rule below. */
   *,
+  /* Match this selector or animation stage for the rule below. */
   *::before,
+  /* Match this selector or animation stage for the rule below. */
   *::after {
+    /* Set animation to none !important for the current selection. */
     animation: none !important;
+    /* Set transition to none !important for the current selection. */
     transition: none !important;
+    /* Set scroll-behavior to auto !important for the current selection. */
     scroll-behavior: auto !important;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   ::view-transition-group(*),
+  /* Match this selector or animation stage for the rule below. */
   ::view-transition-old(*),
+  /* Match this selector or animation stage for the rule below. */
   ::view-transition-new(*) {
+    /* Set animation to none !important for the current selection. */
     animation: none !important;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   .ring {
+    /* Set layout mode to none for the current selection. */
     display: none;
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 :root {
+  /* Set scroll-behavior to auto for the current selection. */
   scroll-behavior: auto;
+/* End the current CSS rule or conditional block. */
 }
+/* Adjust animation for the visitor’s motion preference. */
+/* Apply the enclosed styles only when this media condition matches. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Match this selector or animation stage for the rule below. */
   :root:has(a[href^="#"]:focus) {
+    /* Set scroll-behavior to smooth for the current selection. */
     scroll-behavior: smooth;
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header.compact {
+  /* Set transform to translateY(-5px) for the current selection. */
   transform: translateY(-5px);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header {
+  /* Set transition to  for the current selection. */
   transition:
+    /* Match this selector or animation stage for the rule below. */
     transform 0.35s var(--ease),
+    /* Continue the selector, value, or declaration above. */
     box-shadow 0.35s;
+/* End the current CSS rule or conditional block. */
 }

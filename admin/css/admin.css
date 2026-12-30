@@ -1,235 +1,472 @@
+/* Admin layout, forms, tables, navigation, and dashboard styles. */
+/* Match this selector or animation stage for the rule below. */
 body {
+  /* Set background to var(--panel) for the current selection. */
   background: var(--panel);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header {
+  /* Set flex-wrap to wrap for the current selection. */
   flex-wrap: wrap;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 header nav {
+  /* Set outer spacing to auto for the current selection. */
   margin: auto;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 nav [aria-current] {
+  /* Set text color to var(--ink) for the current selection. */
   color: var(--ink);
+  /* Set text-decoration to underline for the current selection. */
   text-decoration: underline;
+  /* Set text-decoration-color to var(--accent) for the current selection. */
   text-decoration-color: var(--accent);
+  /* Set text-decoration-thickness to 3px for the current selection. */
   text-decoration-thickness: 3px;
+  /* Set text-underline-offset to 7px for the current selection. */
   text-underline-offset: 7px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .wrap {
+  /* Set width to min(1180px, 94%) for the current selection. */
   width: min(1180px, 94%);
+  /* Set outer spacing to 5vh auto for the current selection. */
   margin: 5vh auto;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .wrap > small {
+  /* Set letter-spacing to 0.13em for the current selection. */
   letter-spacing: 0.13em;
+  /* Set font-weight to 700 for the current selection. */
   font-weight: 700;
+  /* Set text color to var(--muted) for the current selection. */
   color: var(--muted);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h1 {
+  /* Set outer spacing to 12px 0 32px for the current selection. */
   margin: 12px 0 32px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 h2 {
+  /* Set text size to 30px for the current selection. */
   font-size: 30px;
+  /* Set outer spacing to 38px 0 20px for the current selection. */
   margin: 38px 0 20px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 main {
+  /* Set corner rounding to 24px for the current selection. */
   border-radius: 24px;
+  /* Set background to var(--bg) for the current selection. */
   background: var(--bg);
+  /* Set inner spacing to clamp(16px, 3vw, 46px) for the current selection. */
   padding: clamp(16px, 3vw, 46px);
+  /* Set box-shadow to var(--shadow) for the current selection. */
   box-shadow: var(--shadow);
+  /* Set animation to enter 0.5s var(--ease) for the current selection. */
   animation: enter 0.5s var(--ease);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 main[inert] {
+  /* Set opacity to 0.6 for the current selection. */
   opacity: 0.6;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 main > a {
+  /* Set layout mode to inline-block for the current selection. */
   display: inline-block;
+  /* Set margin-bottom to 22px for the current selection. */
   margin-bottom: 22px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 main a:not(.btn) {
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+  /* Set text-decoration to underline for the current selection. */
   text-decoration: underline;
+  /* Set text-underline-offset to 4px for the current selection. */
   text-underline-offset: 4px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 form,
+/* Match this selector or animation stage for the rule below. */
 footer,
+/* Match this selector or animation stage for the rule below. */
 #actions,
+/* Match this selector or animation stage for the rule below. */
 .buttons,
+/* Match this selector or animation stage for the rule below. */
 #pager {
+  /* Set layout mode to flex for the current selection. */
   display: flex;
+  /* Set flex-wrap to wrap for the current selection. */
   flex-wrap: wrap;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+  /* Set spacing between children to 12px for the current selection. */
   gap: 12px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 form {
+  /* Set alignment across the layout axis to end for the current selection. */
   align-items: end;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 label {
+  /* Set width to 310px for the current selection. */
   width: 310px;
+  /* Set max-width to 100% for the current selection. */
   max-width: 100%;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .login {
+  /* Set layout mode to grid for the current selection. */
   display: grid;
+  /* Set outer spacing to auto for the current selection. */
   margin: auto;
+  /* Set max-width to 540px for the current selection. */
   max-width: 540px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .login label {
+  /* Set width to 100% for the current selection. */
   width: 100%;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .wrap:has(.login) {
+  /* Set max-width to 660px for the current selection. */
   max-width: 660px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .secondary {
+  /* Set background to var(--panel) for the current selection. */
   background: var(--panel);
+  /* Set text color to var(--ink) for the current selection. */
   color: var(--ink);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .error,
+/* Match this selector or animation stage for the rule below. */
 .danger,
+/* Match this selector or animation stage for the rule below. */
 .cancelled {
+  /* Set text color to var(--bad) for the current selection. */
   color: var(--bad);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .danger,
+/* Match this selector or animation stage for the rule below. */
 .cancelled {
+  /* Set background to #fd754017 for the current selection. */
   background: #fd754017;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .scroll {
+  /* Set overflow to auto for the current selection. */
   overflow: auto;
+  /* Set outer spacing to 24px 0 for the current selection. */
   margin: 24px 0;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 table {
+  /* Set border-collapse to collapse for the current selection. */
   border-collapse: collapse;
+  /* Set width to 100% for the current selection. */
   width: 100%;
+  /* Set text-align to left for the current selection. */
   text-align: left;
+  /* Set font-variant-numeric to tabular-nums for the current selection. */
   font-variant-numeric: tabular-nums;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 th,
+/* Match this selector or animation stage for the rule below. */
 td {
+  /* Set inner spacing to 15px 12px for the current selection. */
   padding: 15px 12px;
+  /* Set border-bottom to 1px solid var(--edge) for the current selection. */
   border-bottom: 1px solid var(--edge);
+  /* Set min-width to 105px for the current selection. */
   min-width: 105px;
+  /* Set overflow-wrap to anywhere for the current selection. */
   overflow-wrap: anywhere;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 td:first-child {
+  /* Set min-width to 140px for the current selection. */
   min-width: 140px;
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 td:last-child {
+  /* Set min-width to 145px for the current selection. */
   min-width: 145px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 th {
+  /* Set text size to 13px for the current selection. */
   font-size: 13px;
+  /* Set text color to var(--muted) for the current selection. */
   color: var(--muted);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 tbody tr {
+  /* Set animation to enter 0.4s var(--ease) for the current selection. */
   animation: enter 0.4s var(--ease);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 tbody tr:hover {
+  /* Set background to var(--panel) for the current selection. */
   background: var(--panel);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 td img {
+  /* Set width to 80px for the current selection. */
   width: 80px;
+  /* Set height to 72px for the current selection. */
   height: 72px;
+  /* Set object-fit to contain for the current selection. */
   object-fit: contain;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .badge {
+  /* Set layout mode to inline-block for the current selection. */
   display: inline-block;
+  /* Set inner spacing to 5px 13px for the current selection. */
   padding: 5px 13px;
+  /* Set corner rounding to 26px for the current selection. */
   border-radius: 26px;
+  /* Set text size to 14px for the current selection. */
   font-size: 14px;
+  /* Set font-weight to 600 for the current selection. */
   font-weight: 600;
+  /* Set text-transform to capitalize for the current selection. */
   text-transform: capitalize;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .pending {
+  /* Set background to #fff0ca for the current selection. */
   background: #fff0ca;
+  /* Set text color to #80520b for the current selection. */
   color: #80520b;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .shipped {
+  /* Set background to #eae5ff for the current selection. */
   background: #eae5ff;
+  /* Set text color to #5938a3 for the current selection. */
   color: #5938a3;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .paid {
+  /* Set background to #e0efff for the current selection. */
   background: #e0efff;
+  /* Set text color to #215598 for the current selection. */
   color: #215598;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .delivered {
+  /* Set background to #d9f6ea for the current selection. */
   background: #d9f6ea;
+  /* Set text color to #00624b for the current selection. */
   color: #00624b;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 footer,
+/* Match this selector or animation stage for the rule below. */
 #pager {
+  /* Set distribution along the layout axis to center for the current selection. */
   justify-content: center;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 #message:not(:empty),
+/* Match this selector or animation stage for the rule below. */
 .error:not(:empty) {
+  /* Set inner spacing to 10px 0 for the current selection. */
   padding: 10px 0;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 #summary {
+  /* Set white-space to pre-line for the current selection. */
   white-space: pre-line;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 #summary p {
+  /* Set outer spacing to 10px 0 for the current selection. */
   margin: 10px 0;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .totals {
+  /* Set layout mode to grid for the current selection. */
   display: grid;
+  /* Set grid columns to repeat(auto-fit, minmax(min(200px, 100%), 1fr)) for the current selection. */
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  /* Set spacing between children to 12px for the current selection. */
   gap: 12px;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .totals article {
+  /* Set background to var(--panel) for the current selection. */
   background: var(--panel);
+  /* Set corner rounding to 20px for the current selection. */
   border-radius: 20px;
+  /* Set inner spacing to 22px for the current selection. */
   padding: 22px;
+  /* Set text-transform to capitalize for the current selection. */
   text-transform: capitalize;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .totals article:first-child {
+  /* Set background to var(--accent) for the current selection. */
   background: var(--accent);
+  /* Set text color to #151515 for the current selection. */
   color: #151515;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .totals strong {
+  /* Set layout mode to block for the current selection. */
   display: block;
+  /* Set text size to clamp(20px, 2vw, 32px) for the current selection. */
   font-size: clamp(20px, 2vw, 32px);
+  /* Set letter-spacing to -0.055em for the current selection. */
   letter-spacing: -0.055em;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .stat {
+  /* Set layout mode to grid for the current selection. */
   display: grid;
+  /* Set grid columns to 90px 1fr 40px for the current selection. */
   grid-template-columns: 90px 1fr 40px;
+  /* Set spacing between children to 15px for the current selection. */
   gap: 15px;
+  /* Set alignment across the layout axis to center for the current selection. */
   align-items: center;
+  /* Set inner spacing to 5px 0 for the current selection. */
   padding: 5px 0;
+  /* Set text-transform to capitalize for the current selection. */
   text-transform: capitalize;
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 progress {
+  /* Set width to 100% for the current selection. */
   width: 100%;
+  /* Set accent-color to var(--accent) for the current selection. */
   accent-color: var(--accent);
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 .record {
+  /* Set layout mode to block for the current selection. */
   display: block;
+  /* Set inner spacing to 14px 0 for the current selection. */
   padding: 14px 0;
+  /* Set border-top to 1px solid var(--edge) for the current selection. */
   border-top: 1px solid var(--edge);
+/* End the current CSS rule or conditional block. */
 }
+/* Adapt the layout to a narrower screen. */
+/* Apply the enclosed styles only when this media condition matches. */
 @media (max-width: 950px) {
+  /* Match this selector or animation stage for the rule below. */
   nav {
+    /* Set order to 4 for the current selection. */
     order: 4;
+    /* Set width to 100% for the current selection. */
     width: 100%;
+    /* Set overflow to auto for the current selection. */
     overflow: auto;
+    /* Set inner spacing to 10px 0 for the current selection. */
     padding: 10px 0;
+    /* Set spacing between children to 20px for the current selection. */
     gap: 20px;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   header {
+    /* Set spacing between children to 6px for the current selection. */
     gap: 6px;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   header .logo {
+    /* Set text size to 20px for the current selection. */
     font-size: 20px;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   header button {
+    /* Set padding-inline to 12px for the current selection. */
     padding-inline: 12px;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   footer {
+    /* Set text size to 13px for the current selection. */
     font-size: 13px;
+    /* Set spacing between children to 6px for the current selection. */
     gap: 6px;
+  /* End the current CSS rule or conditional block. */
   }
+  /* Match this selector or animation stage for the rule below. */
   footer button {
+    /* Set inner spacing to 10px for the current selection. */
     padding: 10px;
+  /* End the current CSS rule or conditional block. */
   }
+/* End the current CSS rule or conditional block. */
 }
+/* Match this selector or animation stage for the rule below. */
 label small {
+  /* Set text color to var(--bad) for the current selection. */
   color: var(--bad);
+/* End the current CSS rule or conditional block. */
 }
